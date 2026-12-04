@@ -1,0 +1,614 @@
+%%
+%% This is file `sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,sigconf')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sigconf.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf,review,anonymous]{acmart}% manuscript, screen
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+\usepackage{microtype}
+\usepackage{todonotes}
+\usepackage{doi}
+\usepackage{cleveref}
+\usepackage{booktabs}
+\usepackage{hyphenat}%[htt]
+\usepackage{tabularx}
+
+%\usepackage[abbreviations,nonumberlist,acronym,nogroupskip,style=long]{glossaries-extra}
+\usepackage[acronym=true, nomain=true, toc=false, shortcuts]{glossaries}
+\glsdisablehyper
+\makeglossaries
+\newacronym{CFD}{CFD}{computational fluid dynamics}
+\newacronym{DNS}{DNS}{direct numerical simulation}
+\newacronym{LES}{LES}{large eddy simulation}
+\newacronym{TBL}{TBL}{turbulent boundary layer}
+\newacronym{ADR}{ADR}{active drag reduction}
+\newacronym{AI}{AI}{artificial intelligence}
+\newacronym{ML}{ML}{machine learning}
+\newacronym{DL}{DL}{deep learning}
+\newacronym{CNN}{CNN}{convolutional neural network}
+\newacronym{CPU}{CPU}{central processing unit}
+\newacronym{GPU}{GPU}{graphics processing unit}
+\newacronym{AIx}{AIx}{AIxeleratorService}
+\newacronym{PhyDLL}{PhyDLL}{Physics Deep Learning coupLer}
+\newacronym{HPC}{HPC}{High Performance Computing}
+\newacronym{CMI}{CMI}{CPP-ML-Interface}
+\newacronym{MLP}{MLP}{Multilayer Perceptron}
+\newacronym{SPMD}{SPMD}{Single Program Multiple Data}
+\newacronym{MPMD}{MPMD}{Multiple Program Multiple Data}
+\newacronym{GNN}{GNN}{Graph Neural Network}
+%\newacronym{MPI}{MPI}{Message Passing Interface}
+\newacronym{GAN}{GAN}{Generative Adversarial Network}
+
+\newcommand{\CC}{C\nolinebreak[4]\hspace{-.05em}\raisebox{.4ex}{\tiny\textbf{++}}}
+\usepackage{subcaption}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{siunitx}
+\sisetup{
+  locale = US,
+  per-mode = symbol,
+  range-phrase = {--},
+  range-units = single,
+  group-separator = {,},
+  group-minimum-digits = 4
+}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing,positioning}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{cc}
+\copyrightyear{2027}
+\acmYear{2027}
+\acmDOI{XXXXXXX.XXXXXXX}
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[HPC Asia '27 WS]{HPC Asia 2027 Workshops}{February 17--19,
+  2027}{Seoul, South Korea}
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+\acmBooktitle{HPC Asia 2027 Workshops: International Conference on High Performance Computing in Asia Pacific Region Workshops (HPC Asia 2027 WS), February 17--19, 2027, Seoul, South Korea}
+\acmISBN{}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+\begin{document}
+
+\title{Performance Comparison and Optimization of CFD-ML Coupling Libraries}
+% Comparing CFD-ML Coupling Libraries
+% Comparing and Optimizing CFD-ML Coupling Libraries
+% Comparison of CFD-ML Coupling Libraries
+% Performance Comparison of CFD-ML Coupling Libraries
+% Performance Comparison and Optimization of CFD-ML Coupling Libraries
+% Yet Another Coupling Paper
+
+\author{Tom Hilgers}
+%\authornote{Both authors contributed equally to this research.}
+\orcid{0000-0002-7501-3936}
+\correspondingauthor
+%\authornotemark[1]
+\affiliation{%
+  \department{High Performance Computing}
+  \institution{RWTH Aachen University}
+  \city{Aachen}
+  \country{Germany}
+}
+\email{tom.hilgers@rwth-aachen.de}
+
+\author{Christian Brinkmann}
+\affiliation{%
+  \institution{RWTH Aachen University}
+  \city{Aachen}
+  \country{Germany}
+}
+\email{christian.brinkmann@rwth-aachen.de}
+
+\author{Fabian Orland}
+\orcid{0000-0002-8681-2661}
+\affiliation{%
+  \department{High Performance Computing}
+  \institution{RWTH Aachen University}
+  \city{Aachen}
+  \country{Germany}
+}
+\email{fabian.orland@rwth-aachen.de}
+
+\renewcommand{\shortauthors}{Hilgers et al.}
+
+\begin{abstract}
+Continuously improving \ac{ML} models have proliferated to almost all domains of science, including scientific computing and \ac{CFD}. Their usage ranges from replacing individual model components, such as closure terms or chemistry, to full surrogates of the simulation, with the goal of reducing computational cost in comparison to classical methods. Coupling classical solvers with \ac{ML} models requires careful consideration of efficient data exchange and synchronization. Several libraries offer ready-made coupling solutions with different characteristics. We analyze the design and implementation of three established coupling libraries, \ac{AIx}, SmartSim, and the \ac{PhyDLL}, and examine their performance as well as scalability in three real-world use cases on up to 16 NVIDIA H100 GPUs. We find that \ac{AIx} achieves the lowest \ac{ML} step times in all cases, while the gap to the other libraries ranges from moderate for compute-intensive models to more than an order of magnitude for more transfer-intensive ones, and mostly grows when multiple nodes are used. Building on these insights, we address one performance issue of each library. Pipelined communication, inspired by SmartSim's independent requests, reduces the \ac{ML} step time of \ac{AIx} by up to 36\%, and staggered uploads reduce that of SmartSim by up to 28\%, while a yielding waiting policy in \ac{PhyDLL} can reduce it by up to 15\% for GPU and 20\% for CPU inference. With our work, we give the community a clear understanding of the benefits and deficits of each library, enabling them to choose the most fitting one for their use cases. 
+% We further find that the other libraries offer design aspects from which \ac{AIx} can learn, most notably the decoupling of data transfer and inference.
+\end{abstract}
+
+%%
+%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
+%% Please copy and paste the code instead of the example below.
+%%
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010147.10010178</concept_id>
+<concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010257</concept_id>
+<concept_desc>Computing methodologies~Machine learning</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010405.10010432</concept_id>
+<concept_desc>Applied computing~Physical sciences and engineering</concept_desc>
+<concept_significance>100</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010341.10010349.10010362</concept_id>
+<concept_desc>Computing methodologies~Massively parallel and high-performance simulations</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10002944.10011123.10011674</concept_id>
+<concept_desc>General and reference~Performance</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Artificial intelligence}
+\ccsdesc[500]{Computing methodologies~Machine learning}
+\ccsdesc[100]{Applied computing~Physical sciences and engineering}
+\ccsdesc[500]{Computing methodologies~Massively parallel and high-performance simulations}
+\ccsdesc[300]{General and reference~Performance}
+
+\keywords{CFD, ML, AI, Performance Comparison, Coupling Libraries, ML-enhanced CFD}
+
+%\received{20 February 2007}
+%\received[revised]{12 March 2009}
+%received[accepted]{5 June 2009}
+
+\maketitle
+
+
+%. However, this is a non-trivial engineering task due to the nature of independent development of ML models and the highly differing compute and programming models between them. In practice, this often means serious implementation overhead, especially when large, complex, long existing solver code bases with broad application ares have to be adapted to each new specialized use of ML. Such custom integrations thus often lead to inefficient, unportable, and inflexible solutions.
+%which often also require explicit communication between both
+%However, solving the underlying practical integration problem remains a non-trivial task with many design directions possible, leading to many different real-world approaches, all with their own distinct advantages and disadvantages.
+%offer ready-made solutions for this problem. By abstracting the coupling workflow such that many different solver and ML combinations are compatible, they reduce implementation burden on engineers aiming to . Furthermore, by handling communication and data placement, they also . Due to the need and practical gains, . However, solving the underlying practical integration problem remains a non-trivial task with many design directions possible, leading to many different real-world approaches, all with their own distinct advantages and disadvantages.
+%However, each of these follows their own distinct coupling workflow, commmunication scheme, and backend implementation, again leading to specialized solutions with distinct advantages and disadvantages.
+%We select three preeminent coupling libraries, which each follow a unique approach to the coupling problem, and analyze their architectural design decisions and tradeoff based on objective criteria. We further compare their performance in three real-world use cases and one synthetic benchmark to verify and complement our architectural analysis. Building on our findings, we propose, implement, and evaluate at least one major performance optimization for each of the libraries. 
+%Beyond this analysis we also optimize ... all three....
+%damti geben wir ... 
+%comparison criteria nennen
+    
+%Was ist coupling, wie funktioniert es, was für möglichkeiten gibt es. bezug auch auf surveys ein bisschen?
+%was sind die möglichen unterscheide (flexibility v composability, programming model)
+
+\section{Introduction} \label{1_intro}
+    %%Par 1: ML und Sims/CFD - Integration
+    Specialized \ac{ML} models, adapted to the prediction of physical phenomena such as fluid flows, combustion, or weather \cite{herde2024poseidon,ihme2022combustion,bodnar2025foundation} have continued to improve in performance and accuracy. Though real-world performance gains and accuracy remain concerns \cite{hilgersEvaluatingComputationalPerformance2025, McGreivy2024}, usage of \ac{ML} has gained rapid traction in the \ac{CFD} community with a large and growing number of use cases published in recent years \cite{wang2024recent}. The practical implementation of these cases always necessitates some form of coupling between classical solvers and \ac{ML}, which is a non-trivial engineering problem.
+    Classical solvers are typically large and complex Fortran or {\CC} code bases parallelized with MPI and optimized for CPUs over many years. Furthermore, many solver frameworks exist that support a wide variety of use cases with different solver implementations. In contrast, \ac{ML} models are usually specifically developed for one type of task, utilize Python frameworks and run most efficiently on GPUs. Bridging these differences requires explicit data processing and exchanges between solver processes and the ML model, often across compute nodes. Implementing this exchange for each new combination of solver and model is costly and tends to produce solutions that are inefficient, unportable, and hard to maintain.
+    
+    %%Par 2: Coupling - Libraries - Probleme
+    Coupling libraries address this problem by providing reusable interfaces that handle data exchanges and the placement of inference. With this abstraction, they can potentially reduce the coupling to a few lines of code, reducing the implementation burden on engineers and allowing them to focus on the scientific aspects. Due to this, a growing corpus of such libraries has been developed in recent years alongside the proliferation of \ac{ML} in simulations. However, these libraries follow fundamentally different design philosophies, and it is unclear how their differences affect performance in real applications. Users therefore have little guidance on which library suits their workload, and developers lack evidence on which design decisions are worth adopting.
+    
+    %%Par 3: Unsere arbeit - was machen wir - warum besonders
+    This gap leads us to ask what the advantages and disadvantages of each library are, how their performance differs in real applications, how their designs can be improved, and ultimately which library is best suited for which usage. To answer this, we investigate three established coupling libraries that represent distinct approaches to the coupling problem, namely the \acl{AIx} \cite{orland2025ciao}, SmartSim \cite{partee2022smartsim}, and the \acl{PhyDLL} \cite{Serhani2024_phydll}. We compare their designs, evaluate their performance in three real-world coupled use cases, and use the identified limitations to implement one optimization in each of them. To ensure a fair comparison, we integrate all libraries through a common interface, preserving the original coupling workflows, and tune each library to a state that is reasonably achievable by non-\ac{HPC} engineers without modifying the library. We thus give, to our knowledge, the first systematic evaluation of multiple CFD-ML coupling libraries over multiple use cases.
+    % to its best natively available configuration
+    % CAMERA-READY: "To ensure a fair comparison, we integrate ... preserve ... and tune ..." ersetzen durch:
+    % As developers of \ac{AIx}, we ensure a fair comparison by integrating all libraries through a common interface, preserving the original coupling workflows, and tuning each library to its best natively available configuration, as reasonably achievable by engineers without modifying the library.
+    %\todo{Fairness-Claim vs.\ SmartSim-Konfiguration: Hier wird behauptet ``tuning each library to its best natively available configuration''. Klären: (a) Wurde das CPU-Binding der SmartSim-DB getuned (set\_cpus bei GPU-Inferenz, s.\ Kommentar Ende Sec 4.4)? Sec 4.4 sagt selbst, Defaults seien suboptimal. (b) Warum bei 384+384c16g ein 4-Shard-Cluster statt unabhängiger DB-Instanzen (laut auskommentiertem Text Sec 5.2 reine Konfiguration, kein Code)? Danach Claim abschwächen oder Begründung ergänzen (ggf.\ auch Sec 4.2 ``best configuration we determined in preliminary tests'' anpassen).}
+
+    %Have been used in a wide variety of engineering applications. 
+    %warum sind wir besonders hiermit! breiter gedacht als die bisherigen arbeiten. tifergehende analyse. überblick. um state zu zeiegn und was ebsser ist und zu verbessern.
+    %a number of prior coupling cases und viele weitere die es gibt
+    %?Research questions?
+    %wichtiges problem ist welche man nutzen sollte und welche wie gut funktioniert.
+    %Building on our expertise in coupling ml and cfd we ontend to give a fair and comprehensive compairsonbof the three preeminent xoupling libraries
+    
+    The remainder of this paper is structured as follows. \Cref{2_relwork} discusses related work on \ac{ML} for usage in \ac{CFD} applications, different approaches to the coupling problem, and introduces the libraries we investigate. \Cref{3_libraries} describes, analyzes and compares the architectures of the three libraries against each other, highlighting already apparent practical limitations. Following this, \Cref{4_eval} compares the practical performance of the libraries against each other using three real-world use cases. We demonstrate noticeable performance differences that can be traced to the inherent limitations, finding that \ac{AIx} achieves the lowest \ac{ML} step times in all use cases. At the same time, SmartSim and \ac{PhyDLL} offer design aspects from which \ac{AIx} can benefit. \Cref{5_optimization} builds on these insights by proposing one optimization for each library and evaluates their effectiveness in practice. Finally, \Cref{6_conclusion} summarizes our conclusions and discusses future work.
+    %noticeable "and consistent" performance differences
+
+\section{Related Work} \label{2_relwork}
+    %par 1: ML in CFD 
+    \ac{ML} models have been used in a variety of ways to complement, improve, or accelerate the simulation of physical problems \cite{vinuesa2022emerging}. In the \ac{ML} domain itself, the development is largely driven towards general methods to entirely replace classical simulations in the hope of massive speedups \cite{li2021fourier}. Furthermore, ever larger models, mirroring the development in other application areas, have shown impressive performance in specific settings \cite{herde2024poseidon}. Their practical adaptation, training, and deployment to real-world engineering use cases, however, has primarily been the concern of the \ac{CFD} domain. Here, usage ranges from the relatively small scale of replacing memory intensive chemistry tables with MLPs \cite{bissantz2023}, over subfilter closure models \cite{orland2025ciao,Serhani2024_phydll} and chemistry surrogates \cite{openfoameckelorland2026}, to the time-marching of entire flow fields \cite{sarmaPredictionTurbulentBoundary2024_mpdi,wang2024recent}. This non-exhaustive list illustrates the broad range of applications \ac{ML} has found in \ac{CFD}.
+    %full replacement, substeps, surrogatem odeling.
+
+    %par 2: Coupling approaches. custom, embedding, library
+
+    We group approaches to coupling solvers with \ac{ML} models into three categories. First, applications can implement custom couplings tailored to one solver and one model or use case. These might directly call the C/{\CC} API of an \ac{ML} framework from the solver or manually implement data exchanges to separate Python programs. Such couplings can be highly efficient, but they require expertise in \ac{CFD}, \ac{ML}, and \ac{HPC} software optimization. The second category consists of embedding libraries, which reduce the expertise and effort by providing interfaces for loading and executing a model from within each solver process. FTorch \cite{ftorch} and TorchFort \cite{torchfort} expose PyTorch models to Fortran and C++ codes, and NNPred \cite{Liu2023} offers an abstracted interface around the API of TensorFlow and ONNX. These libraries simplify the call to the model, but where inference is executed and how data reaches the model remain the users responsibility. This becomes the central problem when a large number of CPU-based solver processes share a small number of GPUs, possibly on other nodes.
+    %They are also not reusable when the model, the solver, or the target system changes.
+     
+    Coupling libraries additionally manage this distribution of data and inference across processes and nodes. SmartSim, developed by HPE and released in 2021, is the most widely adopted among them \cite{partee2022smartsim}. Applications include the coupling of ocean climate models \cite{partee2022smartsim} and of OpenFOAM \cite{maric2025combining} with \ac{ML} models. \ac{PhyDLL} was developed by CERFACS and released in 2023 \cite{Serhani2024_phydll}. It targets the coupling of MPI-parallel solvers with Python-based \ac{ML} programs and has been used to couple the proprietary hybrid flow solver AVBP with \acp{CNN} and \acp{GNN}. The \acl{AIx} was developed at RWTH Aachen University and released in 2025 \cite{orland2025ciao}. It has been used to couple solvers for reactive and turbulent flows with neural networks of different sizes and architectures \cite{orland2025ciao,hilgersEvaluatingComputationalPerformance2025,openfoameckelorland2026}. Most recently, \citet{coconutsc26} presented Coconut, which executes inference either in-process within each solver rank or out-of-process on dedicated ranks split off from the solver's communicator, and exposes the inference backend, batch size, and numerical precision as configurable deployment options. In the in-process layout, solver ranks share GPUs via NVIDIA MPS, whereas the out-of-process layout places one inference rank on each GPU, similar to the design of \ac{AIx}. As it was published only recently, it is not part of our evaluation.
+
+    %par: abgrenzung zu non ml coupling
+    Coupling libraries for \ac{ML} are also similar in concept to the traditional coupling of multiple distinct classical solvers with each other. Here, libraries such as preCICE \cite{preCICEv2} couple partitioned multi-physics solvers, e.g. for fluid-structure interaction, and handle communication, data mapping between non-matching meshes, and coupling schemes. These libraries are, however, tailored to the specific design nature of \ac{CFD} solvers, targeting data and mesh transformations alongside communication. Highly varied \ac{ML} model architectures, in contrast, impose very distinct requirements, making such libraries generally unsuited for these cases.
+
+    %par: performance of coupling literatur
+    Though the \ac{ML} coupling libraries above have been applied to a number of cases, there does not yet exist a systematic investigation of their advantages and disadvantages over multiple cases. Usually, users implement their coupling in one of these and are not concerned with a detailed performance comparison, relying on the library developers for optimization. The developers, in turn, have mostly investigated the scalability of their own library in the use cases closest to their work, such as \citet{balin2023situ} for SmartSim. Apart from the limited comparison between \ac{PhyDLL} and the then newly developed \ac{AIx} in one use case by \citet{orland2025ciao}, we are not aware of any work comparing coupling libraries in a broader setting.
+    % CAMERA-READY: Apart from our own limited comparison between \ac{PhyDLL} and the then newly developed \ac{AIx} in one use case \cite{orland2025ciao}, we are not aware of any work comparing coupling libraries in a broader setting.
+
+    %-- Here is the figure explaining a coupling workflow? Mit verweis auf alle publizierten vorarbeiten --  
+    %-- gibt es ein vergleichspaper von coupling? nein? toll! dann nur sagen dass das auch woanders gemacht wird (ml models pinn z.b.)
+
+\section{Coupling Libraries} \label{3_libraries}
+    % par: intro, coupling step - inference placement - data exchange & management - flexibility/usability
+    Every coupling library has to solve the same basic task, namely managing data and inference. This entails the collection of model inputs from the distributed solver state, transferring them, executing the inference, and returning the results to the correct solver ranks. How a library organizes this step depends on a few fundamental design decisions. Beyond this, each library handles its setup and integration into established solver workflows differently.
+
+    %par: content now. aix, ss, phy technical bg + comparison/tradeoffs
+    In this section we present and discuss the design and architecture of the three selected coupling libraries, summarized in \Cref{tab:libraries}, highlighting the resulting capabilities and constraints. Following this, we compare the specific trade-offs that result from their designs.
+    \begin{table*}[]
+        \centering
+        \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+            \toprule
+              & \ac{AIx} & SmartSim & \ac{PhyDLL} \\
+            \midrule
+             Execution model & \ac{SPMD} & client-server & \ac{MPMD} \\
+             Communication & MPI collectives & TCP/IP requests & MPI point-to-point \\
+             Synchronization & workgroup-wide blocking & rank blocking, independent requests & non-blocking start, wait per rank group \\
+             %Deployment \& placement flexibility &&& \\
+             % CPU inference & rank-local & on server, threads must be tuned & separate ranks with MPI transfer \\ 
+             %Transfer decoupled from inference & no & yes & yes \\
+             ML-side user code & none & controller script & complete \ac{ML} program \\
+             Data & 1 input, 1 output, fixed sizes & multiple tensors, types, layouts & flat FP64, identical size both ways \\
+             Development & active & slowed (last release 2025), RedisAI unmaintained & slowed (last release 2025) \\
+             % Popularity &&& \\ lieber im text
+            \bottomrule
+        \end{tabularx}
+        \caption{Main design characteristics of the three coupling libraries.}
+        \label{tab:libraries}
+    \end{table*}
+
+    \begin{figure*}
+        \centering
+        \input{graphics/libraries}
+        \caption{Schematic coupling architectures of \ac{AIx} (GPU), SmartSim, and \ac{PhyDLL}, showing solver ranks, inference locations, communication paths, and synchronization scopes.}
+        \label{fig:libraries}
+    \end{figure*}
+    
+    \subsection{\acl{AIx}}
+        \ac{AIx} executes inference within the solver program, following the \ac{SPMD} paradigm, meaning that no separately executed \ac{ML} script is needed. A single parameterless inference call transfers data and runs the model for one input and one output buffer, both registered with fixed size at creation. This single step keeps integration effort minimal as it hides the complex data management, MPI transfers, and inference. With GPUs, \ac{AIx} splits its global communicator into one workgroup subcommunicator per device, in which one solver rank acts as the controller of the device, as shown in \Cref{fig:libraries}. The controller gathers all input data of its workgroup, runs the forward pass, and scatters the outputs back to their origins. CPU inference is also supported, with each rank inferring on its local data, avoiding unnecessary communication. A built-in hybrid inference mode can split the workload automatically between CPU and GPU. 
+        %However, inference starts only once the last workgroup member has arrived, transfers cannot overlap with forward passes, and inputs cannot be staged ahead of the call. We address this in Section 5.1.
+        %Without GPUs, each rank infers its local data on its own model copy, avoiding communication cost. 
+        %Beyond the scope of this work, \ac{AIx} also supports online training of models.
+        %and the remaining ranks are assigned round-robin
+    
+    \subsection{SmartSim}       
+        SmartSim couples solver and model through a client-server architecture built on the Redis in-memory database and its RedisAI module, which stores tensors and models under keys and executes models on the servers CPU or GPUs, see \Cref{fig:libraries}. Solver ranks use the SmartRedis client to store input tensors, request inference, and retrieve outputs. Notably, SmartSim clients communicate with the database over TCP/IP, with such traffic in HPC systems routed over the high-speed interconnects IP interface, e.g. IP over Infiniband in our system. Each call blocks only the calling rank, so requests are independent across ranks and data transfer is decoupled from inference. A Python controller script launches the database either on dedicated nodes (standalone) or on the solver nodes (colocated). Typically, one Redis instance is deployed per node. The database thus consists of either a single unsharded instance or a cluster of at least three shards that partition the keyspace based on key hashes. In a cluster, a model is executed on the shard that holds its first input. %. RedisAI is no longer maintained [31], which already leaves backend incompatibilities unresolved, e.g., for multi-GPU loading of TensorFlow models. We address the cost of clustered execution in Section 5.2.
+        %Notably, this database architecture implies that all communication uses TCP/IP, either via Ethernet or IP over Infiniband
+    
+    \subsection{PhyDLL}
+        PhyDLL follows an \ac{MPMD} execution model with separate solver and \ac{ML} programs, the latter with one rank per GPU. These share a global MPI communicator, which PhyDLL splits into solver-side and ML-side communicators, see \Cref{fig:libraries}. Solvers that hardcode the world communicator must therefore be patched. Each solver rank exchanges fields with one ML-side rank via point-to-point messages. We use the generic mode without mesh context, which transfers flat double-precision arrays of equal size in both directions. Transfers can be initiated without blocking, but completion is side-synchronized, where a wait returns only after all ranks on the calling side have finished their transfers. PhyDLL performs no inference itself. Model loading, batching, host-device transfers, and backend calls are part of the users ML-side program, which offers the most control but shifts responsibility for optimization and correctness to the user.% In our evaluation, the \ac{CMI} provides this program (Section 4.2). %We address the cost of waiting for completion in Section 5.3.
+
+    \subsection{Comparative Trade-offs} % == discussion
+        % Then we compare the libraries against each other. Because of the nature of ML-CFD couplings, users primarily have a background in the engineering. Such users do not possess intimate domain knowledge of performance optimizations, and presumably choose libraries according to ease of use and popularity. We therefore consider out-of-box performance and the effort required for integration and group our comparison in this section 
+        We now summarize the main design trade-offs between the libraries in \Cref{tab:libraries}. The \ac{SPMD} design of \ac{AIx} requires the least amount of additional tooling or programs and avoids communication for CPU inference, but it ties inference resources to solver ranks and enforces a blocking workgroup step. SmartSim and \ac{PhyDLL} on the other hand separate solver and \ac{ML} processes. This allows dedicated, independently placed \ac{ML} resources at the price of deployment management and inter-process transfers, even within a node. Regarding communication, MPI can use shared memory and native InfiniBand, whereas SmartSim's TCP/IP passes through the operating systems network stack and is designed for unreliable Internet communication, not throughput-optimized internal cluster communication. 
+        The libraries further differ in the control they give to their users. SmartSim supports multiple tensors of different types and layouts and lets users decide when data is transferred and when inference is executed, while \ac{PhyDLL} offers full control over the \ac{ML} side. \ac{AIx}, in contrast, hides these decisions behind its single inference call. SmartSim additionally exposes many deployment parameters that impact performance, such as the number, placement, and clustering of database instances, their CPU binding, the threads per queue, the intra- and inter-op threads of the backend, and server-side request batching, whereas \ac{AIx} requires hardly any such tuning. Regarding usability, \ac{AIx} needs no additional programs, SmartSim a controller script and the database deployment, and \ac{PhyDLL} a complete \ac{ML} program and possibly solver patches, making it the most demanding to integrate, deploy, and configure. Finally, the libraries differ in their development activity. While \ac{AIx} is still actively developed, the development of SmartSim and \ac{PhyDLL} has slowed, with their last releases in 2025. RedisAI, on which SmartSim's inference relies, is no longer maintained, which already leaves backend incompatibilities unresolved, such as with TensorFlow models.
+        
+    %The most consequential decision is where inference is executed relative to the solver. A library can run inference inside the solver processes, in a separate MPI program launched alongside the solver, or in an external service that the solver contacts as a client. The three libraries we analyze each follow one of these approaches: AIx runs inference within the solvers own processes, PhyDLL couples the solver with a separate ML program, and SmartSim provides inference as a database service. This choice determines whether inference resources can be placed independently of the solver, for example on dedicated GPU nodes, and whether data must cross process boundaries even when solver and model share a node.
+        %SmartSim's independent per-rank requests also offer the finest workflow control, including staging inputs ahead of inference, which AIxs fixed step does not allow, while PhyDLL permits non-blocking initiation but only side-wide completion. We therefore expect AIx to incur the lowest overhead for tightly coupled per-step inference and SmartSim the highest for large payloads, with PhyDLL in between, where CPU inference additionally pays for intra-node transfers and waiting. Section 4 tests these expectations.
+        %communication overhead from separate inference
+        % With engineers and scientists as the primary drivers behind coupling applications, we consider the effort required to integrate, deploy, and configure each library, including additional ML-side code. A complex interface can hinder adoption if its required integration effort approaches those of a custom coupling solution. In particular, the flexibility–usability trade-off \cite{} is well known in the software engineering field. Often, greater configurability increases the effort and knowledge required to use a piece of software effectively. For coupling libraries, flexibility can enable workload-specific performance improvements but also increase integration and tuning effort. 
+    
+        Beyond these main differentiators, SmartSim in particular has been used in a large number of independent cases, whereas \ac{PhyDLL} and especially \ac{AIx} have been less widely adopted so far. However, SmartSim's design has notable performance implications, and the characteristics discussed above already indicate limitations of all three libraries, which we examine in the following section.
+        %proven to be simple to set up and use by engineers and scientists. This is also evident in its
+        
+\section{Performance Comparison} \label{4_eval} %/Evaluation
+    In this section, we investigate the real-world performance differences of the three libraries. We first introduce the three real-world use cases that we used to evaluate the libraries and describe the measurement methodology, including the common interface we used to unify the coupling setup for each case. Next, we present the results of the evaluation. Finally, we discuss the results, connect our previous architectural insights with them and highlight the advantages and shortcomings of the libraries we observed. %Notably, integrating all three libraries into each of these cases is a substantial engineering effort in itself, which we reduce with a common interface described in \Cref{sec:eval:setup}.  
+    
+    \subsection{Cases}
+        Properly understanding the performance, issues, and comparative trade-offs of the libraries in practice requires their integration into real-world coupling use cases. We selected three such cases, based on prior work, and present these now. Together they cover a wide range of engineering uses and \ac{ML} methodologies, with distinct usage patterns. Our focus in this section is to give a brief overview of the use case and coupling concept, while an in-depth description of all simulation, ML, and coupling aspects is left to the original sources. 
+
+        %details zu implementierungen, und used sachen können in den vorarbeiten gefunden werden. transfer sensitive vs compute models
+        \subsubsection{m-AIA + Transformer}
+            The first use case is a coupling of a classical Transformer model with the MPI-based multi-physics solver m-AIA \cite{Lintermann2020_zfs_maia}. While m-AIA supports a wide range of simulation applications, here it is used to investigate the energy saving potential of \ac{ADR} on airfoils. Spanwise traveling surface waves manipulate the near-wall turbulent boundary layer, which has been shown to result in drag reductions of up to 31\% and energy savings of up to 10\%. The high cost of this original investigation by \citet{albersDragReductionEnergy2020} has led \citet{sarmaPredictionTurbulentBoundary2024_mpdi} to introduce a specialized Transformer model which replaces multiple time steps of the simulation loop to reach the steady state in fewer costly solver steps. The model features 177 million parameters and is the most compute intensive in this evaluation. The practical coupling was then developed and evaluated by \citet{hilgersEvaluatingComputationalPerformance2025}, whose evaluation setup we adopt. To focus our resources on the coupling and not the simulation or \ac{ML} aspects, we adjust the coupling frequency and use the representative M grid with approximately 12 million cells to predict. Due to the size of the model, the \ac{ML} step of this case is dominated by the forward pass, while the transferred data volume is comparatively small.
+            % CAMERA-READY: The practical coupling was then developed and evaluated in our previous work \cite{hilgersEvaluatingComputationalPerformance2025}, on which we base our evaluation setup.
+    
+        \subsubsection{OpenFOAM + MLP}
+            The second use case couples a comparatively lightweight \ac{MLP} with a CPU-based reactive flow solver built on OpenFOAM \cite{weller1998tensorial}. A 2D freely propagating lean hydrogen flame is simulated in this case. In such reactive CFD, numerically integrating the stiff chemical source terms often dominates the total runtime. The solver integrates species transport and chemistry sequentially through operator splitting, so the incremental change of the species mass fractions within one time step does not depend on transport and can be learned before the simulation runs. \citet{openfoameckelorland2026} use this to replace the conventional chemistry solver with a feed-forward MLP surrogate of around 0.8 million parameters, which predicts these increments from the local thermochemical state and thereby provides the chemistry closure. The model is about two orders of magnitude smaller than the Transformer of the first use case, but it must be evaluated for every grid cell in every solver time step. We follow the original evaluation setup, using a uniformly discretized domain with approximately 22 million cells. In contrast to the first use case, the data-transfer to compute ratio is therefore significantly higher, though the inference still dominates the runtime. %the ML step is therefore dominated by data transfers rather than the forward pass.         
+        
+        \subsubsection{CIAO + CNN}
+            In the third use case, a \ac{CNN} model is coupled with the MPI-parallel Fortran solver CIAO \cite{DESJARDINS20087125}, which is used for \ac{LES} of turbulent reactive flows. In \ac{LES}, closure models must account for the effect of the unresolved subfilter scales on the resolved flow, which classical models often capture only with limited accuracy. \citet{orland2025ciao} replace such a closure with an \ac{ML} model trained on \ac{DNS} data. 
+            We use the super-resolution \ac{GAN} model \cite{nista2024influence}, which reconstructs the unresolved Reynolds stress tensor from the filtered velocity field in an \ac{LES} of homogeneous isotropic turbulence, upsampling the $64^3$ grid by a factor of four to $256^3$. 
+            %It is based on the UNet++ architecture \cite{Zhou2018}, which predicts the progress variable source term in place of a conventional flamelet table for a lean hydrogen flame with thermodiffusive instabilities on a $2048^2$ grid. \todo{nur srgan} 
+            Though the original model is implemented in TensorFlow, we port it to PyTorch due to an incompatibility between RedisAI and TensorFlow. In contrast to the per-cell \ac{MLP} of the second use case, this model operates on entire spatial subdomains, so each solver process contributes complete multi-dimensional field tensors to the inference. With a moderate model size and large field tensors per process, this use case lies between the two previous ones in terms of its ratio of data transfer to computation.
+            %The super-resolution use case additionally includes the computation of the stress tensor from the predicted velocity fields in its post-processing.
+            %We again follow the evaluation setup of the original work \cite{orland2025efficient}, where the models are inferred in every solver sub-step: six time steps with two sub-steps each for the UNet++. \todo{real setup nennen}
+        
+        %subsubsection{Terrain Solver} Synth: Terrain Solver + CNN / MLP
+    \subsection{Experimental Setup} \label{sec:eval:setup}
+        The goal of this experiment is to evaluate the real-world performance of the libraries in the three use cases. To gauge this, we first measure a single node configuration and then scale this to a multi-node setup, which highlights the communication performance in more detail.  We denote our GPU based hardware allocations as $S$+$M$c$G$g, in which $S$ solver ranks occupy a solver-exclusive CPU-only node, $M$ additional solver ranks as well as $G$ GPUs are used on the ML-side node. The ranks split the domain across all $S$ + $M$ solver ranks, and the \ac{ML} side performs inference on the $G$ GPUs. The notation omits the leading $0+$ when $S = 0$. We cover four such configurations in our evaluation, namely 1 GPU with 24 solver ranks (24c1g), 4 GPUs with 96 solver ranks (96c4g), 4 GPUs with 96+96 solver ranks (96+96c4g), and 16 GPUs with 384+384 solver ranks (384+384c16g). For CPU inference, which we only consider for the \ac{PhyDLL} optimization in \Cref{5_optimization}, we use a single CPU node with 96 solver ranks (96c). Here, \acp{PhyDLL} 96 ML-side ranks share the 96 cores with the solver, oversubscribing the node by a factor of two. %and SmartSim's 
+        
+        We perform all experiments on an HPC cluster that consists of two distinct compute node types. The first type are traditional CPU-only nodes, equipped with Intel Xeon 8468 Sapphire Rapids CPUs and up to 1024 GB of main memory. The second type features an identical CPU but is additionally equipped with four Nvidia H100 GPUs and always have 512 GB of main memory. Nodes are interconnected via an InfiniBand network that provides up to 25 GB/s of unidirectional communication bandwidth between nodes. A fat-tree network structure ensures high bandwidth between all nodes. Due to the high utilization of the cluster at the time of writing, some configurations could not yet be measured, namely \ac{PhyDLL} with 384+384c16g in the OpenFOAM case, \ac{PhyDLL} with 96+96c4g and all libraries with 384+384c16g in the CIAO use case, as well as the optimized SmartSim and \ac{PhyDLL} with 384+384c16g. We intend to complete these measurements once the resources become available and add them for the camera-ready version of this paper.
+        % CAMERA-READY: We perform all experiments on the CLAIX-2023 cluster at RWTH Aachen University, which consists of two distinct compute node types.
+
+        %NUR WENN CPU inferenz: On the ML-side, this means that the solver and ML-side ranks share CPU resources through oversubscription, which primarily affects PhyDLL and SmartSim. While for AIx, inference runs in the solver processes and inherits their CPU affinity. This is a natural consequence of their respective architectures, and while it might influence performance, a performance desiring user would want to use all available CPUs for the solver.
+
+        In all experiments, the solver performs ten coupled time steps, i.e. time steps in which the model is inferred also referred to as \ac{ML} step. We exclusively measure the wall-clock time of these \ac{ML} steps, comprising the application-side pre- and postprocessing, all data transfers, and the inference, while regular solver steps are not considered. To prevent initialization effects, two warm-up steps precede the measurement and are excluded from it. We report the mean \ac{ML} step time over the ten coupled time steps, with whiskers showing the two-sided 95\% Student-$t$ confidence interval of this mean.%, i.e. the 95\% confidence interval of the mean, assuming normally distributed step times.
+        %the range that contains the true mean with 95\% probability, assuming normally distributed step times.                                     
+
+        The original published use cases usually couple using one specific library, and extending them to include all three would naively require significant implementation changes. To simplify and streamline the evaluation process, we extend the abstraction layer between solvers and coupling libraries introduced by \citet{orland2025ciao}. This \ac{CMI} is modular, extensible, and reusable across different coupling cases. It separates the responsibilities of the libraries and application logic and allows for run-time selection of the specific library and model. In this way, we reduce our implementation burden and ensure a consistent workflow across libraries. It is available on GitHub\footnote{Link omitted for double-blind review.}. Our internal tests show that this additional abstraction layer adds only negligible overheads of up to 0.5\%. Since \ac{PhyDLL} leaves the \ac{ML} side to the user, the \ac{CMI} additionally provides the ML-side program, which loads the model and performs the inference on the received data, including all data conversions and host-device transfers. For each use case, the coupling workflow of the libraries that were not used in the original work is kept identical to the original one. Each library is used in the best reasonably achievable configuration we found during preliminary tests, such as the threading settings for SmartSim. In all use cases, SmartSim uses one database instance per GPU node, configured with 1 thread per queue. %In the CPU case, 8 ranks bei ciao dadurch 8 tpq
+        %number of database instances and 
+        %with CPU inference and 2.1\% with GPU inference
+        % CAMERA-READY: "introduced in \cite{...}" ersetzen durch "from our previous work \cite{orland2025ciao,hilgersEvaluatingComputationalPerformance2025}"
+        % CAMERA-READY: Footnote ersetzen durch \footnote{https://github.com/chrisb09/CPP-ML-Interface}
+        %CMI wird hier kurz erklärt. ist aufbauend auf meiner arbeit. max halbe seite. eher keine figure. kurz overhead nennen (testing shows an overhead of ..., showing minimal impact)
+            
+    \subsection{Results}
+        We now present the results of the practical evaluation per use case. %As stated in \Cref{sec:eval:setup}, the configurations of this use case will be completed once resources become available.
+        %Splitten in CPU und GPU? Dann pro case? oder eher alles zusammen um plots zu kombinieren? \todo{besprechen}
+        %\todo{cpu mem optimierung von aix hier oder später oder überhaupt erwähnen?}
+        %\todo{total runtime oder ml step time only?}
+        %\todo{stacked bars um teile zu sehen? vmtl zu komplex und voll}
+
+        %---> Skalierungsmessungen auf C23? \todo{Konfigs: 96c4g, 96+96c4g, 384c16g, 384+384c16g. also 1 node und vier nodes? als backup eine zwei node config machen wenn wait zu lang ist?}
+
+        \subsubsection{m-AIA + Transformer}
+            
+            \begin{figure}
+                \centering
+                \includegraphics{graphics/baseline_tbl.pdf}
+                \caption{Mean \ac{ML} step time of the m-AIA and Transformer use case.}
+                \label{fig:eval:tbl}
+            \end{figure}
+            The results for the m-AIA and Transformer use case are shown in \Cref{fig:eval:tbl}. \ac{AIx} achieves the lowest \ac{ML} step time in all configurations. In the single node configurations, SmartSim performs second best, followed by \ac{PhyDLL}. Once solver ranks are placed on a separate node, this order reverses, as SmartSim slows down noticeably while \ac{PhyDLL} remains unaffected. With 16 GPUs, SmartSim even becomes slower than with four GPUs. As a result, the gap between \ac{AIx} and the next best library grows from 13.9\% on a single GPU to 260.4\% on 16 GPUs.
+
+        
+        \subsubsection{OpenFOAM + MLP}
+            \begin{figure}
+                 \centering
+                \includegraphics{graphics/baseline_h2.pdf}
+                \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case.}
+                \label{fig:eval:h2}
+            \end{figure}
+            \Cref{fig:eval:h2} shows the results for the OpenFOAM and MLP use case. \ac{AIx} remains the fastest library, now by a much larger margin, with the next best library taking between 120.6\% and 1531.8\% more time. SmartSim is only faster than \ac{PhyDLL} on a single GPU. Notably, it again barely benefits from more than four GPUs, while \ac{AIx} continues to scale well with the number of GPUs.
+            %\todo{Alle PhyDLL-GPU-Zahlen für OpenFOAM werden neu gemessen. Danach Fig.~\ref{fig:eval:h2}, die Prozentangaben (120.6\%--1531.8\%), die Reihenfolge SmartSim vs.\ PhyDLL und die PhyDLL-Stagnation in Sec 4.4 prüfen bzw.\ aktualisieren.}
+            %both libraries barely
+        
+        \subsubsection{CIAO + CNN}
+            \begin{figure}
+                 \centering
+                \includegraphics{graphics/ciao.pdf}
+                \caption{Mean \ac{ML} step time of the CIAO and CNN use case.}
+                \label{fig:eval:ciao}
+            \end{figure}
+            The results for the CIAO and CNN use case in \Cref{fig:eval:ciao} continue this trend, with \ac{AIx} again achieving the best performance. On a single GPU, \ac{PhyDLL} and SmartSim require 45.3\% and 64.5\% more time than \ac{AIx}, although SmartSim's step times vary strongly, so that the confidence intervals of both libraries overlap. With four GPUs, this gap grows to 73.9\% and 98.5\%, respectively. In contrast to the other use cases, SmartSim becomes faster once solver ranks are placed on a separate node, reducing its gap to \ac{AIx} to 36.6\%. 
+
+%Placement │    AIx    │   SmartSim   │   PhyDLL   │
+%│ 24c1g     │ 495,8 ±   │ 815,5 ±      │ 720,6 ±    │
+%│           │ 0,8       │ 164,9        │ 13,5       │
+%│ 96c4g     │ 129,3 ±   │ 256,6 ± 18,4 │ 224,8 ±    │
+%│           │ 0,3       │              │ 12,3       │
+%│ 96+96c4g  │ 121,3 ±   │ 165,7 ± 3,3  │ –          │
+%│           │ 0,2       │
+
+    \subsection{Discussion}
+        The practical evaluation shows consistent performance differences between the libraries, with \ac{AIx} achieving the lowest \ac{ML} step times in all use cases and configurations. The magnitude of these differences, however, strongly depends on the ratio of data transfer to computation of each use case. For the compute-intensive Transformer, the forward pass dominates and the libraries differ only moderately on a single node. For the MLP, the ratio of data transfers is noticeably larger, so that differences in the libraries data handling become decisive, leading to differences of more than an order of magnitude. The CNN of the CIAO use case lies in between.
+
+        These observations can be traced back to the architectural differences discussed in \Cref{3_libraries}, as well as from implementation details that only become apparent in practice. \ac{AIx} executes inference within the solver program and transfers the data in single precision via MPI collectives, which use shared memory within a node and native InfiniBand across nodes. It therefore avoids separate processes and additional data conversions, and scales well with the number of GPUs.
+
+        SmartSim's step time, on the other hand, barely improves beyond four GPUs in the MLP use case. This indicates that its performance is not limited by inference, but by its data path, where all transfers pass through the operating system's TCP/IP stack and are handled by the database. This agrees with \citet{balin2023situ}, who found inference requests through RedisAI to be 2--4.6$\times$ slower than calling LibTorch directly within the solver process, even with a colocated database on each node. Consequently, SmartSim suffers most from inter-node communication, as shown by its slowdown in the Transformer and MLP use cases once solver ranks are placed on a separate node. Moreover, all ranks upload their inputs simultaneously at the beginning of an \ac{ML} step, which congests the database, as it executes commands on a single main thread, and delays the start of the inference.
+        %\todo{Warum wird SmartSim im CIAO-Case bei 96+96c4g schneller (257 $\rightarrow$ 166\,ms), während es bei Transformer und MLP langsamer wird? Im Text (Results CIAO + hier) aktuell nur beschrieben, nicht begründet.}
+
+        With 16 GPUs, the databases additionally form a cluster of four shards. In this case, SmartRedis copies all inputs and outputs of an inference request through the client to the shard executing the model, even if they already reside there, tripling the transferred data volume. This can partially explain why SmartSim becomes slower with 16 than with four GPUs in the Transformer use case. SmartSim's performance additionally depends on configuration parameters, such as the CPU binding of the database, whose default values can be suboptimal. Although SmartSim is simple to set up, achieving good performance therefore requires additional tuning effort.
+        %\todo{Argument prüfen: Die Verdreifachung des Datenvolumens im 4-Shard-Cluster soll den SmartSim-Slowdown bei 16 GPUs im Transformer-Case erklären, im transferintensiven MLP-Case wird SmartSim bei 16 GPUs aber nicht langsamer (6,5 $\rightarrow$ 6,25\,s). Begründung schärfen (z.B.\ Verteilung auf 4 Server gleicht Volumen aus, Transformer-Slowdown hat andere Ursache?).}
+
+        \ac{PhyDLL} benefits from its MPI-based communication and thus scales better across nodes than SmartSim. However, its transfers are limited to double precision, doubling the transferred data volume of our single precision models and requiring conversions on both sides. Together with its side-synchronized completion of transfers, this results in a noticeable overhead in comparison to \ac{AIx}. Furthermore, the solver ranks wait for the results in a blocking MPI call, whose active polling may compete for CPU time with the ML-side processes on the same node.
+        %, and in the MLP use case a step time that stagnates beyond four GPUs. \todo{stagnation phydll h2 korrekt begründet?}
+
+        Despite these limitations, the other libraries offer design aspects that \ac{AIx} lacks. SmartSim's independent per-rank requests decouple data transfer from inference, which allows more fine-grained control over when data is sent and when inference starts. \ac{PhyDLL} similarly offers non-blocking transfers and full control over the \ac{ML} side. In contrast, the blocking workgroup step in \ac{AIx} waits for all inputs before starting inference. We use our insights in the following section to derive targeted optimizations for each library.
+        
+        %%Kontext:
+        %Also, beim m-AIA rerun sind wohl sehr wahrscheinlich alle 16 Karten genutzt worden, dort  ist der unerwartet performance-abfall aber auch schon beim 96+96c4g case erreicht. Mehr congestion wäre eine Erklärung, aber ich habe eine neue hypothese, motiviert von den ursprünglichen problemen des aix pipelinings, dass ja beim TBL transformer in der thesis nicht gut funktioniert hat und für das ich den p2p async spaß hingerotzt habe. Denn der TBL transformer, anders als meine synthetischen modelle, erfordert deutlich mehr CPU Leistung/Beteiligung innerhalb des model forwards, und für die GPU inferenz habe ich nicht explizit die set_cpus funktion im controller smartsim script genutzt, das hatte ich mal anfänglich mit 24c1g configs getestet und hatte keinen Unterschied gemacht, aber womöglich hätte ich 96c4g TBL transformer damit testen sollen...das würde sofern meine Vermutung stimmt auf eine ungünstig Konfiguration von SmartSim hinweisen, also wie im CPU case ist die default smartsim konfiguration das mal wieder suboptimal. Aber das ist gerade alles nur conjecture.
+
+\section{Optimizations} \label{5_optimization}
+    \begin{figure*}[h]
+        \centering
+        \input{graphics/pipeline_small}
+        \caption{Conceptual timeline of one AIx GPU coupling step for a workgroup of $N = 6$ ranks. (a) The controller waits for all inputs before inference. (b) Ideal pipelining per rank overlaps transfers with inference, so only the forward pass ($\tau_\mathrm{fwd}$, the longest stage) remains on the critical path after the first rank, reducing the step time from \qty{228}{\milli\second} to \qty{138}{\milli\second}.}
+        \label{fig:pipelining}
+    \end{figure*}
+    Based on the limitations identified in the previous section, we now propose, implement, and evaluate one optimization for each library. All optimizations are evaluated with the OpenFOAM and MLP use case, as it exhibits the largest performance differences between the libraries. For the \ac{AIx} optimization we also include the m-AIA and Transformer use case to show its effect on compute-bound cases, and for the \ac{PhyDLL} optimization additionally CPU inference, for which we measure the original version as baseline. Generally, we use the same configurations and methodology as in \Cref{4_eval} and the corresponding results as the baseline. Where not already done, we intend to integrate our optimizations in the respective public code bases of the libraries in the near future. 
+%To ensure comparability, all optimizations are evaluated with the OpenFOAM and MLP use case, as it is the most transfer-intensive and exhibits the largest differences between the libraries
+    
+    \subsection{Pipelined Communication in the AIxeleratorService}
+
+    
+        %% Plan 2-eher 3 Paragraphs
+        In the case of GPU inference, \ac{AIx} uses blocking collectives to gather inputs and scatter results. A workgroup controller always waits for all data to be ready before moving them to the GPU and starting the inference or sending results back afterwards. Since the \ac{ML} model processes the data of each rank independently, waiting for all data to arrive first leaves valuable compute time unused and makes the step susceptible to latency issues, as shown in \Cref{fig:pipe-collective}.
+        %Even if parts or batches of the total data are already received and available, the controller always waits for the full collective operation to finish and does not continue its operations, leaving valuable compute time unused and making it susceptible to latency issues as shown by Fig Xa. 
+        Inspired by SmartSim's independent rank inference, we propose a pipelined point-to-point communication scheme for \ac{AIx}.
+        
+        Decomposing and overlapping independent operations to hide latency and increase throughput is a well established concept in parallel computing. In the case of AIx, a natural way of decomposing the gather and scatter operations into independent operations would be per rank. Non-blocking point-to-point communication then enables the GPU controller to pipeline transfers and inference, as shown in \Cref{fig:pipe-pipelined}. However, model performance still depends on choosing an appropriate batch size. We therefore group the received data into micro-batches of this size. Once enough data from one or more ranks has arrived, a micro-batch is used for inference, minimizing waiting times and maximizing the model performance. %With this we have applied a comprehensive overlapping concept from comm
+
+        %The actual ordering of transmissions is thus left to the underlying MPI library \todo{relevant?}. --> falsch
+
+        To estimate the potential of this optimization, we model the library call of a workgroup with $N$ ranks as five stages per rank, namely input transfer, H2D, forward, D2H, and output transfer. Assuming identical stage durations for all ranks, independent stages, and no protocol overheads, the collective baseline executes all stages sequentially, taking $T_\mathrm{coll} = N\,\tau_\mathrm{step}$, where $\tau_\mathrm{step}$ is the sum of all stage durations of one rank. In a pipeline, the first rank still incurs the full latency, while every further rank only adds the duration of the slowest stage $\tau_\mathrm{max}$, i.e. $T_\mathrm{pipe} = \tau_\mathrm{step} + (N-1)\,\tau_\mathrm{max}$. For large workgroups, the speedup thus approaches $\tau_\mathrm{step}/\tau_\mathrm{max}$, which is bounded by the number of stages (5), or by three if host-device transfers are negligible. The largest gains are therefore expected when communication and computation take comparable time, whereas forward-dominated workloads would benefit less. In practice, this bound will be optimistic, as input and output transfers compete for the same interconnect and smaller micro-batches reduce GPU throughput. On the other hand, the pipeline can partly hide differing arrival times of the ranks, which the model does not capture.
+        %Moreover, if the gathered inputs exceed the batch size, the collective baseline already overlaps host-device transfers and forward passes of consecutive sub-batches, as in the Transformer use case, which further reduces the actual benefit. 
+
+        We implement the pipelined scheme as an optional communication mode in \ac{AIx}, keeping the collective implementation as default. The controller's own data is always immediately available as it is rank local, so it bypasses both transfers, potentially bridging the gap to the first arrival of remote data. To avoid congestion in large workgroups, we additionally implement an optional credit scheme, which we use in all experiments. Node-local and remote ranks each initially receive one credit, i.e. permission to send, and every completed transfer grants two further ranks of the same class a credit. Output transfers may be initiated concurrently, but are only allowed to start after the controller has received all inputs to prevent network contention.
+        %In practice, however, simultaneous sends from all ranks performed better in our tests, as they avoid the time until a credit is assigned. We therefore grant credits to all ranks from the start in all experiments. 
+
+        \begin{figure}
+             \centering
+            \includegraphics{graphics/optimized_aix_h2.pdf}
+            \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case with the original collective and the optimized pipelined communication in \ac{AIx}.}
+            \label{fig:opt:aix}
+        \end{figure}
+
+        The results in \Cref{fig:opt:aix} show that the pipelined communication reduces the \ac{ML} step time by about 36\% in all configurations with up to four GPUs, although the step times on a single GPU vary strongly, so that their confidence intervals overlap. With 16 GPUs, the reduction decreases to 27\%, presumably because each rank transfers less data, so that fixed per-transfer overheads and the initial ramp-up of the credit scheme become more significant. As expected from our model, the benefit is much smaller for the compute-intensive Transformer, as shown in \Cref{fig:opt:aix:tbl}. Here, the step time is reduced by only 4-6\% with up to four GPUs and remains almost unchanged with 16 GPUs.
+
+        \begin{figure}
+             \centering
+            \includegraphics{graphics/optimized_aix_tbl.pdf}
+            \caption{Mean \ac{ML} step time of the m-AIA and Transformer use case with the original collective and the optimized pipelined communication in \ac{AIx}.}
+            \label{fig:opt:aix:tbl}
+        \end{figure}
+
+    %%skip %%%%%%%%%%%%%%%%%%%%%%
+    %\subsection{Load Balancing in SmartSim}
+
+    %    Here is the figure with the load balance results. Links die uneven balance. auch wenn 2 schöner wären um das zu zeigen passt vmtl nur einer (dann lieber den  g=4 case als extremen nehmen). rechts die ergebnisse. dort direkte improvements plotten! nicht wie in MA! also x speedup oder time vergleich (wie viel zeit sparen wir so). nicht request load tendenziell.
+
+    %    WAS IST DAS PROBLEM? Das wird aus 7.2 nicht vernünftig klar. Kurz sharding - placement hier (nochmal) erklären. Dann was das für load balance heißt und warum das in manchen fällen schlimmer wird. modellierung kurz nennen. Dann: Fig Xa shows an extreme example of such a load imbalance with n devices z.b.
+        
+    %    Because the imbalance stems from the uneven distribution of keys across shards, we instead place keys deliberately, so that key placement and the device-selection rule together distribute inference requests evenly across devices. Balanced key placement is enforced by taking advantage of Redis' support of hash tags in keys, which influence the hash function. We compute a tag for each rank that forces the first input tensors key onto the shard corresponding to the ranks device \todo{id?}. The other \todo{rank-local? oder alle anderen?} input tensors and the output tensors (are tagged automatically send to the same device as the first tensors) with the same value, ensuring that they are placed on the same shard as the first input tensor. This guarantees that all related \todo{welche sind related?} keys of an inference step reside on the same shard and distributes inference requests evenly across devices. 
+
+    %(das ist eig unnötig weil mit dem transfer overhead fix haben wir keinen shared key space mehr. dort ist das "independent database" = keine cluster mehr = kein shared keyspace mehr. das heißt wir haben keinen use case für diesen keyspace mehr und dadurch brauchen wir diese optimierung hier gar nicht.)
+
+    %    Exp setup. solver, model. natural placement vs balanced. \todo{statt grid search für schlechte kombi eine natürliche standard choice nehmen und messen}. node count und so davon. 
+
+    %    ergs. speedup von blabla bla
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \subsection{Request Staggering in SmartSim}
+        SmartSim lets each rank issue its requests independently, so at the beginning of an \ac{ML} step all ranks upload their inputs to the database simultaneously. However, a standard Redis server executes commands on a single main thread, and the simultaneous transfers of many ranks congest the server and the network interface. This delays all transfers and therefore also the start of the first inference. Since the data of each rank is independent, coordinating the uploads could let the first inputs arrive earlier and overlap the inference with the remaining transfers, similar to the pipelining in \Cref{fig:pipelining}.
+
+        We therefore stagger the uploads by passing a token between ranks via MPI, which we implement in the SmartSim adapter of the \ac{CMI}. The ranks are split into $C$ interleaved chains, in which rank $r$ waits for the token of rank $r-C$ and passes it on to rank $r+C$ once its upload has completed. Hence, at most $C$ ranks upload concurrently, while the retrieval of outputs is not staggered. This requires no changes to SmartSim itself and is only possible due to its decoupling of data transfer and inference.
+
+        \begin{figure}[tbp]
+          \centering
+          \includegraphics{graphics/optimized_smartsim_h2.pdf}
+          \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case with the original and staggered uploads in SmartSim. Labels denote the number of chains $C$ of the best configuration.}
+          \label{fig:opt:smartsim}
+        \end{figure}
+
+        We evaluate one to eight chains, where a single chain fully serializes the uploads, while the original implementation corresponds to as many chains as there are ranks. \Cref{fig:opt:smartsim} shows the results for the best number of chains in each configuration. In the single node configurations, staggering reduces the \ac{ML} step time by 28\% with two chains on one GPU and by 23\% with three chains on four GPUs. With solver ranks on a separate node, however, no improvement is observed. We presume that the inter-node TCP/IP transfers become the bottleneck here, which staggering cannot alleviate. Still, these results demonstrate the value of fine-grained control over data transfers, which also motivated our pipelined communication in \ac{AIx}.
+
+        % alter Text zum clustered run_model, keine Messungen im Paper
+
+        %In a Redis cluster, each key is assigned to a shard based on a hash of its name, so the inputs of a model may end up on different shards. Since AI.MODELEXECUTE can only access tensors stored on the shard where it runs, SmartRedis executes the model on the shard that holds the first input and copies all other tensors there beforehand. Shards cannot exchange data directly, so each copy passes through the client as an AI.TENSORGET from the source shard followed by an AI.TENSORSET of a temporary key on the target shard. After execution, the result is copied from a temporary key to its final key in the same way, and the temporary keys are deleted. SmartRedis performs these copies for every input and output without checking whether a tensor already resides on the target shard. Consider a model with inputs x0 and x1 and output y, where x0 and y are stored on one shard and x1 on another. Only x1 would need to be moved, which requires one GET and one SET. SmartRedis nevertheless issues three of each. Every call is a separate network round trip that transfers the full tensor, and the client issues these calls sequentially. As a result, the redundant copies slow down inference for large tensors and add latency to every run\_model call, even for small ones.
+
+        %\todo{ist die database struktur klar?}
+        %\todo{independent muss irgendwo eingeführt werden}
+        %We can quantify the overhead by letting $I$ denote the total size of all inputs and $O$ the total size of all outputs of a single model call. With the default, clustered run\_model, the client first sends the inputs to the database, which accounts for $I$. Moving the inputs to the target shard requires receiving $I$ and sending $I$ again. After execution, moving the results from their temporary keys to their final keys requires receiving $O$ and sending $O$. Finally, the client retrieves the outputs, which adds another $O$ received. In total, the client sends $2I + O$ and receives $I + 2O$, which amounts to $3(I + O)$. With independent databases, no copies between shards are necessary. The client only sends the inputs and receives the outputs, for a total traffic of $I + O$. Using independent databases would therefore transfer only one third of the data as the default, clustered databases, regardless of the ratio between input and output size. \todo{independent gibts noch nicht hier. wie rum machen wir das besser?}
+
+        %Improving this limitation of SmartSim can be achieved in two ways. First a change in library logic to check .... Alternatively, instead of using n database instances in a shared cluster, one can use n independent database instances and assign k/n ranks to each instance, requiring only configuration and no code changes. Similarly to the changes in sec5.1, this is possible due to the independence of each ranks data from the others, which does not necessitate a shared database. In this way, without a shared keyspace, SmartRedis simply avoids the client-mediated temporary-key copies, because input tensors cannot be on a different shard than the first input tensor.
+
+        %To illustrate the actual gains of this optimization we evaluate it using xx model and setup. we find ... 
+
+        %Here is the figure with the traffic and time reduction. \todo{neuer case zusätzlich?}. Hier nur fig 7.8 quasi. Aber nur die total time weil der rest doch egal ist oder? Oder aufsplitten und eine seite traffic, eine runtime. 
+        
+    \subsection{Waiting Policy in PhyDLL}
+        Finally, we improve the communication pattern in PhyDLL. The original backend blocks in \texttt{MPI\_Waitall} to complete pending transfers. Because MPI progress in such a call may involve active polling, the waiting solver ranks can compete for CPU time with the ML-side processes on the same node, which, even with GPU inference, handle batching, data conversion, host-device transfers, and kernel launches on the CPU. Choosing a different waiting policy might therefore improve overall performance.
+
+        We implement a yielding waiting policy by adding a readiness check on the solver side. Once its computation has finished, the \ac{ML} side sends a small readiness token that announces the impending return transfer, thereby separating the long wait for inference from the short wait for the data transfer. Until the token arrives, the solver periodically tests a non-blocking receive and sleeps in between, leaving the CPU cores almost fully available to other tasks, such as CPU-based inference on the same node or GPU host threads that manage data transfers and kernel launches. Only once the token has arrived does the solver briefly block and wait for the incoming data. For testing purposes, we include this in the \ac{CMI} instead of the core PhyDLL library, though transferring it into \texttt{phydll\_recv} itself is straightforward..
+
+        \begin{figure}[tbp]
+            \centering
+          \includegraphics{graphics/optimized_phydll_cpu_h2.pdf}
+            \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case with the original blocking and the optimized yielding waiting policy in \ac{PhyDLL}, with GPU inference and CPU inference.}
+            \label{fig:opt:phydll}
+        \end{figure}
+
+        The results are shown in \Cref{fig:opt:phydll}. On a single GPU, the yielding policy reduces the mean \ac{ML} step time by 15\%, although the large confidence intervals overlap, so the measurements do not clearly establish an improvement. In the other GPU configurations, the step times of both policies are virtually identical. This matches our expectations, as with GPU inference most of the computation is offloaded from the CPU, leaving little CPU contention to resolve. With CPU inference, where solver and ML-side processes directly share the CPU cores, the yielding policy reduces the mean \ac{ML} step time by 19.8\%, from \qty{37.8}{\second} to \qty{30.3}{\second}. However, the step times again vary strongly, so that the confidence intervals overlap here as well. Larger CPU measurements were waiting for resources at the time of writing.
+        %\todo{PhyDLL-GPU-Zahlen für OpenFOAM werden neu gemessen: GPU-Teil von Fig.~\ref{fig:opt:phydll} und die Aussagen dazu (15\% auf 1 GPU, sonst identisch) aktualisieren, ggf.\ auch Abstract und Conclusion (``no clear benefit for GPU inference'').}
+
+\section{Conclusions} \label{6_conclusion}
+    In this work, we compared the three CFD-ML coupling libraries \ac{AIx}, SmartSim, and \ac{PhyDLL} in terms of their architecture and their performance in three real-world use cases. Their fundamentally different designs, ranging from \ac{SPMD} inference within the solver over a client-server database to a separate \ac{MPMD} program, lead to consistent performance differences. \ac{AIx} achieved the lowest \ac{ML} step times in all use cases and configurations, while the gap to the other libraries strongly depends on the data-transfer to compute ratio of the use case and mostly grows with the number of nodes. These differences can be traced to SmartSim's use of a separate database and TCP/IP-based data path, as well as \ac{PhyDLL}'s double precision transfers and synchronization. Nevertheless, each library offers distinct advantages. SmartSim is broadly used and decouples data transfer from inference, \ac{PhyDLL} gives users full control over the \ac{ML} side, and \ac{AIx} requires minimal integration effort and is actively developed. For users, this makes \ac{AIx} the preferable choice whenever performance matters, in particular for more transfer-intensive models and setups across multiple nodes. SmartSim remains an option for compute-intensive models on a single node, where its overhead is moderate, while \ac{PhyDLL} is mainly suited for cases that require full control over the \ac{ML} side, at the price of the highest integration effort.
+
+    Building on these insights, we proposed and evaluated one optimization per library. Inspired by SmartSim's independent requests, pipelined communication in \ac{AIx} reduces the \ac{ML} step time by up to 36\% in the OpenFOAM use case. Staggering uploads in SmartSim reduces it by up to 28\% on a single node, while a yielding waiting policy in \ac{PhyDLL} tends to reduce it by about 20\% for CPU inference, but shows no clear improvement for GPU inference. These results show that comparative studies can guide improvements even when the libraries retain their fundamentally different architectures.
+
+    Future work could address the remaining limitations we identified. SmartSim could avoid the unnecessary tensor copies of clustered inference, and \ac{PhyDLL} could support single precision transfers. \ac{AIx} could further separate data transfer from inference, enabling the staging of inputs ahead of the inference call. Finally, the number of chains for staggered uploads in our SmartSim optimization is currently determined empirically, and selecting it automatically based on the configuration and data volume would remove this tuning effort from the user.
+    %in this line of research
+    %Beyond this, extending the evaluation to CPU inference for all libraries and to workflows that exercise the flexibility of SmartSim and \ac{PhyDLL} beyond the common blocking pattern would help to establish when their architectural flexibility provides practical benefits. 
+    % par 1: zusammenfassung (3+)4
+    % par 2: zusammenfassung 5
+    % par 2: future work
+
+%%%%%%%%%%%%%%%%%%
+\begin{acks}
+The authors gratefully acknowledge the computing time made available to them on the high-performance computer CLAIX-2023 at the NHR Center RWTH Aachen University. This center is jointly supported by the Federal Ministry of Research, Technology and Space and the state governments participating in the National High-Performance Computing (NHR) joint funding program. The computations for this research were performed using computing resources under projects thes2181, rwth0792, rwth2150, and p0025821.
+\end{acks}
+%\listoftodos
+%%
+%% The next two lines define the bibliography style to be used, and
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{bibliography}
+
+\end{document}
+\endinput
+%%
+%% End of file `sigconf.tex'.

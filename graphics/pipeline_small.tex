@@ -1,0 +1,104 @@
+% ---------------- shared colors and styles ----------------
+\definecolor{rk0}{RGB}{31,119,180}
+\definecolor{rk1}{RGB}{255,127,14}
+\definecolor{rk2}{RGB}{44,160,44}
+\definecolor{rk3}{RGB}{214,39,40}
+\definecolor{rk4}{RGB}{148,103,189}
+\definecolor{rk5}{RGB}{140,86,75}
+\tikzset{
+  pipe/.style={font=\sffamily\scriptsize, >=Stealth},
+  lane/.style={fill=gray!6, draw=gray!20, line width=0.4pt},
+  stage/.style={anchor=east, font=\sffamily\scriptsize, text=gray!85!black},
+  blk/.style={draw=black!70, line width=0.35pt},
+  r0/.style={blk, fill=rk0!85}, r1/.style={blk, fill=rk1!90},
+  r2/.style={blk, fill=rk2!85}, r3/.style={blk, fill=rk3!85},
+  r4/.style={blk, fill=rk4!85}, r5/.style={blk, fill=rk5!85},
+  bH2D/.style={draw=orange!80!black, line width=0.45pt, fill=orange!35},
+  bfwd/.style={draw=purple!80!black, line width=0.45pt, fill=purple!25},
+  bD2H/.style={draw=teal!80!black, line width=0.45pt, fill=teal!35},
+  inlbl/.style={font=\sffamily\tiny\bfseries, text=white},
+  endline/.style={dashed, line width=0.8pt, draw=red!75!black},
+  endbadge/.style={font=\sffamily\scriptsize\bfseries, fill=red!8, draw=red!75!black,
+                   rounded corners=1.5pt, inner sep=1.8pt},
+}
+% geometry shared by both panels (identical time scale)
+\def\s{0.028}      % cm per ms -> 240 ms = 6.72 cm
+\def\tmax{240}
+\def\lh{0.36}      % lane height
+\def\ls{0.46}      % lane step
+% lanes: 4 = input, 3 = H2D, 2 = forward, 1 = D2H, 0 = output
+\newcommand{\pipeframe}{%
+  \foreach \l/\name in {4/Input, 3/H2D, 2/Forward, 1/D2H, 0/Output} {
+    \draw[lane] (0,\l*\ls) rectangle (\tmax*\s,\l*\ls+\lh);
+    \node[stage] at (-0.08,\l*\ls+0.5*\lh) {\name};
+  }
+  \draw[->, line width=0.6pt, draw=gray!60] (0,-0.12) -- (\tmax*\s+0.2,-0.12);
+  \foreach \t in {0,40,...,240} {
+    \draw[gray!60, line width=0.5pt] (\t*\s,-0.12) -- (\t*\s,-0.2);
+    \node[anchor=north, font=\sffamily\tiny, text=gray!70!black] at (\t*\s,-0.2) {\t};
+  }
+  \node[anchor=north, font=\sffamily\scriptsize] at (0.5*\tmax*\s,-0.45) {Time (\unit{\milli\second})};
+}
+% ---------------- (a) collective baseline ----------------
+\begin{subfigure}[t]{\columnwidth}
+\centering
+\begin{tikzpicture}[pipe]
+  \pipeframe
+  % MPI_Gatherv: 6 x 10 ms
+  \foreach \r in {0,...,5} {
+    \draw[r\r] (\r*10*\s,4*\ls) rectangle ++(10*\s,\lh);
+    \node[inlbl] at (\r*10*\s+5*\s,4*\ls+0.5*\lh) {\r};
+  }
+  % batched H2D, forward, D2H
+  \draw[bH2D] (60*\s,3*\ls) rectangle ++(12*\s,\lh);
+  \draw[bfwd] (72*\s,2*\ls) rectangle ++(120*\s,\lh);
+  \node[font=\sffamily\tiny\bfseries, text=black!85] at (132*\s,2*\ls+0.5*\lh) {batched forward};
+  \draw[bD2H] (192*\s,1*\ls) rectangle ++(6*\s,\lh);
+  % MPI_Scatterv: 6 x 5 ms
+  \foreach \r in {0,...,5} \draw[r\r] (198*\s+\r*5*\s,0) rectangle ++(5*\s,\lh);
+  % completion
+  \draw[endline] (228*\s,-0.12) -- (228*\s,4*\ls+\lh+0.08);
+  \node[endbadge, anchor=south east] at (228*\s,4*\ls+\lh+0.08)
+       {$T = N\,\tau_\mathrm{step} = \qty{228}{\milli\second}$};
+\end{tikzpicture}
+\caption{Collective baseline} %(\texttt{MPI\_Gatherv}/\texttt{MPI\_Scatterv}).}
+\label{fig:pipe-collective}
+\end{subfigure}%
+\hfill
+% ---------------- (b) pipelined point-to-point ----------------
+\begin{subfigure}[t]{\columnwidth}
+\centering
+\begin{tikzpicture}[pipe]
+  \pipeframe
+  \foreach \r in {0,...,5} {
+    \draw[r\r] (\r*10*\s,4*\ls) rectangle ++(10*\s,\lh);              % input
+    \node[inlbl] at (\r*10*\s+5*\s,4*\ls+0.5*\lh) {\r};
+    \draw[r\r] (10*\s+\r*10*\s,3*\ls) rectangle ++(2*\s,\lh);         % H2D
+    \draw[r\r] (12*\s+\r*20*\s,2*\ls) rectangle ++(20*\s,\lh);        % forward
+    \node[inlbl] at (22*\s+\r*20*\s,2*\ls+0.5*\lh) {\r};
+    \draw[r\r] (32*\s+\r*20*\s,1*\ls) rectangle ++(1*\s,\lh);         % D2H
+    \draw[r\r] (33*\s+\r*20*\s,0) rectangle ++(5*\s,\lh);             % output
+  }
+  \draw[endline] (138*\s,-0.12) -- (138*\s,4*\ls+\lh+0.08);
+  \node[endbadge, anchor=south east] at (138*\s,4*\ls+\lh+0.08)
+       {$T = \tau_\mathrm{step} + (N{-}1)\,\tau_\mathrm{fwd} = \qty{138}{\milli\second}$};
+\end{tikzpicture}
+\caption{Pipelined point-to-point execution.}
+\label{fig:pipe-pipelined}
+\end{subfigure}
+
+\vspace{2pt}
+% ---------------- shared legend ----------------
+\begin{tikzpicture}[pipe]
+  \foreach \r in {0,...,5} {
+    \draw[r\r] (\r*0.85,0) rectangle ++(0.28,0.2);
+    \node[anchor=west] at (\r*0.85+0.3,0.1) {R\r};
+  }
+  \node[anchor=west] at (5.15,0.1) {batched:};
+  \draw[bH2D] (6.35,0) rectangle ++(0.28,0.2); \node[anchor=west] at (6.65,0.1) {H2D};
+  \draw[bfwd] (7.45,0) rectangle ++(0.28,0.2); \node[anchor=west] at (7.75,0.1) {forward};
+  \draw[bD2H] (8.95,0) rectangle ++(0.28,0.2); \node[anchor=west] at (9.25,0.1) {D2H};
+  \node[anchor=north, text=black!80] at (5.2,-0.12)
+    {Per rank: input \qty{10}{\milli\second}, H2D \qty{2}{\milli\second},
+     forward \qty{20}{\milli\second}, D2H \qty{1}{\milli\second}, output \qty{5}{\milli\second}};
+\end{tikzpicture}

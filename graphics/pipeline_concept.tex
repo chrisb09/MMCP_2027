@@ -1,0 +1,253 @@
+% Pipelining Concept TikZ Diagram: Collective vs. Pipelined Execution
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=Stealth,
+    lane/.style={fill=gray!6, draw=gray!20, line width=0.5pt},
+    stageLabel/.style={font=\footnotesize\bfseries, text=gray!85!black, anchor=east},
+    panelTitle/.style={font=\small\bfseries, text=black!90, anchor=west},
+    timeAxis/.style={->, line width=0.7pt, draw=gray!60},
+    tick/.style={line width=0.6pt, draw=gray!60},
+    tickLabel/.style={font=\scriptsize, text=gray!70!black},
+    bracket/.style={thick, decorate, decoration={brace, amplitude=5pt}},
+    bracketLabel/.style={font=\scriptsize\bfseries, align=center, text=black!90},
+    endLine/.style={dashed, line width=0.9pt, draw=red!75!black},
+    endBadge/.style={font=\scriptsize\bfseries, fill=red!8, draw=red!75!black, rounded corners=2pt, inner sep=2.5pt}
+]
+
+% -------------------------------------------------------------
+% Rank Color Palette (Tableau 10 distinct & accessible)
+% -------------------------------------------------------------
+\definecolor{rk0}{RGB}{31, 119, 180}   % Steel Blue
+\definecolor{rk1}{RGB}{255, 127, 14}   % Safety Orange
+\definecolor{rk2}{RGB}{44, 160, 44}    % Cooked Asparagus Green
+\definecolor{rk3}{RGB}{214, 39, 40}    % Brick Red
+\definecolor{rk4}{RGB}{148, 103, 189}  % Muted Purple
+\definecolor{rk5}{RGB}{140, 86, 75}    % Chestnut Brown
+\definecolor{rk6}{RGB}{227, 119, 194}  % Raspberry Pink
+\definecolor{rk7}{RGB}{127, 127, 127}  % Middle Gray
+\definecolor{rk8}{RGB}{188, 189, 34}   % Curry Yellow-Green
+\definecolor{rk9}{RGB}{23, 190, 207}   % Blue-Teal
+
+% Style for rank blocks
+\tikzset{
+    block/.style={draw=black!75, line width=0.45pt, rounded corners=1pt},
+    r0/.style={block, fill=rk0!85, text=white},
+    r1/.style={block, fill=rk1!90, text=white},
+    r2/.style={block, fill=rk2!85, text=white},
+    r3/.style={block, fill=rk3!85, text=white},
+    r4/.style={block, fill=rk4!85, text=white},
+    r5/.style={block, fill=rk5!85, text=white},
+    r6/.style={block, fill=rk6!90, text=white},
+    r7/.style={block, fill=rk7!85, text=white},
+    r8/.style={block, fill=rk8!90, text=black},
+    r9/.style={block, fill=rk9!85, text=white}
+}
+
+% Geometry settings
+\def\laneH{0.46}
+\def\laneGap{0.14}
+\def\laneStep{0.60} % laneH + laneGap
+\def\labelOffset{-0.25}
+\def\midX{6.65}     % Center of the 13.3cm diagram width
+
+% =============================================================
+% 0. TOP HEADER / LEGEND: Titles Above Entries (Centered over each group)
+% =============================================================
+\begin{scope}[shift={(0, 11.2)}]
+    % --- Left side: Stage Durations (Title above 3 cols x 2 rows) ---
+    \node[anchor=south, font=\scriptsize\bfseries] at (3.0, 0.48) {Per-Rank Stage Durations:};
+    \node[anchor=north, font=\scriptsize, text=black!90, inner sep=0pt] at (3.0, 0.45) {
+        \begin{tabular}{@{}l@{\hspace{0.3em}=\hspace{0.3em}}c@{\hspace{1.5em}}l@{\hspace{0.3em}=\hspace{0.3em}}c@{\hspace{1.5em}}l@{\hspace{0.3em}=\hspace{0.3em}}c@{}}
+            $\tau_{\text{send\_input}}$  & \qty{10}{\milli\second} & $\tau_{\text{H2D}}$ & \qty{2}{\milli\second} & $\tau_{\text{forward}}$ & \qty{20}{\milli\second} \\[2pt]
+            $\tau_{\text{send\_output}}$ & \qty{5}{\milli\second} & $\tau_{\text{D2H}}$ & \qty{1}{\milli\second} & $\tau_{\text{step}}$    & \qty{38}{\milli\second}
+        \end{tabular}
+    };
+
+    % --- Right side: Ranks grid (Title above 5 cols x 2 rows) ---
+    \def\ranksStartX{7.8}
+    \node[anchor=south, font=\scriptsize\bfseries] at (10.2, 0.48) {Ranks ($N=10$):};
+    % Row 0: ranks 0..4
+    \foreach \r/\c in {0/rk0, 1/rk1, 2/rk2, 3/rk3, 4/rk4} {
+        \pgfmathsetmacro{\lx}{\ranksStartX + \r * 1.05}
+        \draw[fill=\c!85, draw=black!70, line width=0.4pt, rounded corners=1pt] (\lx, 0.18) rectangle ++(0.26, 0.20);
+        \node[anchor=west, font=\scriptsize\bfseries] at (\lx + 0.29, 0.28) {R\r};
+    }
+    % Row 1: ranks 5..9
+    \foreach \r/\c in {5/rk5, 6/rk6, 7/rk7, 8/rk8, 9/rk9} {
+        \pgfmathsetmacro{\lx}{\ranksStartX + (\r - 5) * 1.05}
+        \draw[fill=\c!85, draw=black!70, line width=0.4pt, rounded corners=1pt] (\lx, -0.15) rectangle ++(0.26, 0.20);
+        \node[anchor=west, font=\scriptsize\bfseries] at (\lx + 0.29, -0.05) {R\r};
+    }
+\end{scope}
+
+
+% =============================================================
+% 1. PANEL (a): Collective Baseline (Gather -> Infer -> Scatter)
+% =============================================================
+\begin{scope}[shift={(0, 5.7)}]
+    \def\scaleA{0.035} % 380 ms -> 13.3 cm
+    \def\maxTimeA{380}
+    \def\widthA{13.3}
+
+    % Panel title with ample vertical clearance
+    \node[panelTitle] at (\labelOffset, 4.55) {(a) Collective Baseline (Synchronous)};
+
+    % Time axis
+    \draw[timeAxis] (0, 3.65) -- (\widthA + 0.5, 3.65) node[anchor=west, font=\scriptsize\bfseries] {Time (\unit{\milli\second})};
+    \foreach \t in {0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380} {
+        \pgfmathsetmacro{\tx}{\t * \scaleA}
+        \draw[tick] (\tx, 3.65) -- (\tx, 3.77);
+        \node[tickLabel, anchor=south] at (\tx, 3.77) {\t};
+    }
+
+    % Background lanes
+    \foreach \s in {0,1,2,3,4} {
+        \pgfmathsetmacro{\ly}{\s * \laneStep}
+        \draw[lane] (0, \ly) rectangle (\widthA, \ly + \laneH);
+    }
+
+    % Stage labels on Y-axis
+    \node[stageLabel] at (\labelOffset, 4 * \laneStep + 0.5 * \laneH) {\texttt{send\_input}};
+    \node[stageLabel] at (\labelOffset, 3 * \laneStep + 0.5 * \laneH) {\texttt{H2D}};
+    \node[stageLabel] at (\labelOffset, 2 * \laneStep + 0.5 * \laneH) {\texttt{forward}};
+    \node[stageLabel] at (\labelOffset, 1 * \laneStep + 0.5 * \laneH) {\texttt{D2H}};
+    \node[stageLabel] at (\labelOffset, 0 * \laneStep + 0.5 * \laneH) {\texttt{send\_output}};
+
+    % Stage 4: send_input (MPI_Gatherv, 100ms)
+    \foreach \r in {0,...,9} {
+        \pgfmathsetmacro{\rx}{\r * 10 * \scaleA}
+        \pgfmathsetmacro{\rw}{10 * \scaleA}
+        \draw[r\r] (\rx, 4 * \laneStep) rectangle ++(\rw, \laneH);
+        \node[font=\tiny\bfseries] at (\rx + 0.5 * \rw, 4 * \laneStep + 0.5 * \laneH) {\r};
+    }
+    \node[anchor=west, font=\scriptsize\bfseries, text=black!85] at (102 * \scaleA, 4 * \laneStep + 0.5 * \laneH) {\textsc{MPI\_Gatherv} (\qty{100}{\milli\second})};
+
+    % Stage 3: H2D (Batched, 20ms)
+    \draw[draw=orange!80!black, line width=0.5pt, fill=orange!35, rounded corners=1pt] (100 * \scaleA, 3 * \laneStep) rectangle ++(20 * \scaleA, \laneH);
+    \node[anchor=west, font=\scriptsize\bfseries, text=black!85] at (122 * \scaleA, 3 * \laneStep + 0.5 * \laneH) {Batched H2D (\qty{20}{\milli\second})};
+
+    % Stage 2: forward (Batched, 200ms)
+    \draw[draw=purple!80!black, line width=0.5pt, fill=purple!25, rounded corners=1pt] (120 * \scaleA, 2 * \laneStep) rectangle ++(200 * \scaleA, \laneH);
+    \node[font=\scriptsize\bfseries, text=black!85] at (220 * \scaleA, 2 * \laneStep + 0.5 * \laneH) {Batched Model Forward Pass (\qty{200}{\milli\second})};
+
+    % Stage 1: D2H (Batched, 10ms)
+    \draw[draw=teal!80!black, line width=0.5pt, fill=teal!35, rounded corners=1pt] (320 * \scaleA, 1 * \laneStep) rectangle ++(10 * \scaleA, \laneH);
+    \node[anchor=east, font=\scriptsize\bfseries, text=black!85] at (318 * \scaleA, 1 * \laneStep + 0.5 * \laneH) {Batched D2H (\qty{10}{\milli\second})};
+
+    % Stage 0: send_output (MPI_Scatterv, 50ms)
+    \foreach \r in {0,...,9} {
+        \pgfmathsetmacro{\rx}{(330 + \r * 5) * \scaleA}
+        \pgfmathsetmacro{\rw}{5 * \scaleA}
+        \draw[r\r] (\rx, 0 * \laneStep) rectangle ++(\rw, \laneH);
+    }
+    \node[anchor=east, font=\scriptsize\bfseries, text=black!85] at (328 * \scaleA, 0 * \laneStep + 0.5 * \laneH) {\textsc{MPI\_Scatterv} (\qty{50}{\milli\second})};
+
+    % Bracket for On-Device Execution (100ms to 330ms), placed BELOW the graph
+    \draw[bracket] (330 * \scaleA, -0.18) -- (100 * \scaleA, -0.18)
+        node[midway, below=5pt, bracketLabel] {Inference (H2D + forward + D2H)\\($10 \cdot \tau_{\text{H2D}} + 10 \cdot \tau_{\text{forward}} + 10 \cdot \tau_{\text{D2H}} = \qty{230}{\milli\second}$)};
+
+    % Total completion line
+    \draw[endLine] (380 * \scaleA, -0.95) -- (380 * \scaleA, 3.65);
+    \node[endBadge, anchor=north] at (380 * \scaleA, -1.00) {$T_{\text{collective}} = \qty{380}{\milli\second}$};
+\end{scope}
+
+
+% =============================================================
+% 2. PANEL (b): Pipelined Execution (Point-to-Point Overlap)
+% =============================================================
+\begin{scope}[shift={(0, -0.7)}]
+    \def\scaleB{0.035} % 380 ms -> ~13.3 cm
+    \def\maxTimeB{380}
+    \def\widthB{13.3}
+
+    % Panel title with ample vertical clearance
+    \node[panelTitle] at (\labelOffset, 4.55) {(b) Pipelined Execution (Point-to-Point)};
+
+    % Time axis at top of panel (b)
+    \draw[timeAxis] (0, 3.65) -- (\widthB + 0.5, 3.65) node[anchor=west, font=\scriptsize\bfseries] {Time (\unit{\milli\second})};
+    \foreach \t in {0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380} {
+        \pgfmathsetmacro{\tx}{\t * \scaleB}
+        \draw[tick] (\tx, 3.65) -- (\tx, 3.77);
+        \node[tickLabel, anchor=south] at (\tx, 3.77) {\t};
+    }
+
+    % Background lanes
+    \foreach \s in {0,1,2,3,4} {
+        \pgfmathsetmacro{\ly}{\s * \laneStep}
+        \draw[lane] (0, \ly) rectangle (\widthB, \ly + \laneH);
+    }
+
+    % Stage labels on Y-axis
+    \node[stageLabel] at (\labelOffset, 4 * \laneStep + 0.5 * \laneH) {\texttt{send\_input}};
+    \node[stageLabel] at (\labelOffset, 3 * \laneStep + 0.5 * \laneH) {\texttt{H2D}};
+    \node[stageLabel] at (\labelOffset, 2 * \laneStep + 0.5 * \laneH) {\texttt{forward}};
+    \node[stageLabel] at (\labelOffset, 1 * \laneStep + 0.5 * \laneH) {\texttt{D2H}};
+    \node[stageLabel] at (\labelOffset, 0 * \laneStep + 0.5 * \laneH) {\texttt{send\_output}};
+
+    % Draw Ranks 0..9 across the 5 stages
+    % Stage 4: send_input (duration 10ms, starts at r*10)
+    \foreach \r in {0,...,9} {
+        \pgfmathsetmacro{\tstart}{\r * 10}
+        \pgfmathsetmacro{\rx}{\tstart * \scaleB}
+        \pgfmathsetmacro{\rw}{10 * \scaleB}
+        \draw[r\r] (\rx, 4 * \laneStep) rectangle ++(\rw, \laneH);
+        \node[font=\tiny\bfseries] at (\rx + 0.5 * \rw, 4 * \laneStep + 0.5 * \laneH) {\r};
+    }
+
+    % Stage 3: H2D (duration 2ms, starts at 10 + r*10)
+    \foreach \r in {0,...,9} {
+        \pgfmathsetmacro{\tstart}{10 + \r * 10}
+        \pgfmathsetmacro{\rx}{\tstart * \scaleB}
+        \pgfmathsetmacro{\rw}{2 * \scaleB}
+        \draw[r\r] (\rx, 3 * \laneStep) rectangle ++(\rw, \laneH);
+    }
+
+    % Stage 2: forward (duration 20ms, starts at 12 + r*20)
+    \foreach \r in {0,...,9} {
+        \pgfmathsetmacro{\tstart}{12 + \r * 20}
+        \pgfmathsetmacro{\rx}{\tstart * \scaleB}
+        \pgfmathsetmacro{\rw}{20 * \scaleB}
+        \draw[r\r] (\rx, 2 * \laneStep) rectangle ++(\rw, \laneH);
+        \node[font=\scriptsize\bfseries] at (\rx + 0.5 * \rw, 2 * \laneStep + 0.5 * \laneH) {R\r};
+    }
+
+    % Stage 1: D2H (duration 1ms, starts at 32 + r*20)
+    \foreach \r in {0,...,9} {
+        \pgfmathsetmacro{\tstart}{32 + \r * 20}
+        \pgfmathsetmacro{\rx}{\tstart * \scaleB}
+        \pgfmathsetmacro{\rw}{1 * \scaleB}
+        \draw[r\r] (\rx, 1 * \laneStep) rectangle ++(\rw, \laneH);
+    }
+
+    % Stage 0: send_output (duration 5ms, starts at 33 + r*20)
+    \foreach \r in {0,...,9} {
+        \pgfmathsetmacro{\tstart}{33 + \r * 20}
+        \pgfmathsetmacro{\rx}{\tstart * \scaleB}
+        \pgfmathsetmacro{\rw}{5 * \scaleB}
+        \draw[r\r] (\rx, 0 * \laneStep) rectangle ++(\rw, \laneH);
+        \node[font=\tiny\bfseries] at (\rx + 0.5 * \rw, 0 * \laneStep + 0.5 * \laneH) {\r};
+    }
+
+    % --- LEVEL 1 BRACKETS (Direct sub-phases) ---
+    % Wind-up: 0 to 38 ms
+    \draw[bracket] (38 * \scaleB, -0.18) -- (0, -0.18)
+        node[midway, below=5pt, bracketLabel] {Wind-\\up\\($\tau_{\text{step}} = \qty{38}{\milli\second}$)};
+
+    % Steady state: 38 to 192 ms
+    \draw[bracket] (192 * \scaleB, -0.18) -- (38 * \scaleB, -0.18)
+        node[midway, below=5pt, bracketLabel] {Steady \\State\\(\qty{154}{\milli\second})};
+
+    % Wind-down: 192 to 218 ms
+    \draw[bracket] (218 * \scaleB, -0.18) -- (192 * \scaleB, -0.18)
+        node[midway, below=5pt, bracketLabel] {Wind-\\down\\(\qty{26}{\milli\second})};
+
+    % --- LEVEL 2 BRACKET (Steady State + Wind-down = (N-1) * tau_max) ---
+    \draw[bracket] (218 * \scaleB, -1.35) -- (38 * \scaleB, -1.35)
+        node[midway, below=5pt, bracketLabel] {$(N-1) \cdot \tau_{\text{max\_stage}} = 9 \times \qty{20}{\milli\second} = \qty{180}{\milli\second}$};
+
+    % Total completion line
+    \draw[endLine] (218 * \scaleB, -1.85) -- (218 * \scaleB, 3.65);
+    \node[endBadge, anchor=north] at (218 * \scaleB, -1.90) {$T_{\text{pipelined}} = \qty{218}{\milli\second}$};
+\end{scope}
+
+\end{tikzpicture}

@@ -1,0 +1,58 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.dvi
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.ptc
+*.run.xml
+*.snm
+*.spl
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+
+# glossaries / indexing
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ilg
+*.ind
+*.ist
+*.xdy
+
+# todonotes
+*.tdo
+
+# compiled manuscript (figures and template PDFs stay tracked)
+paper.pdf
+paper_build.pdf
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*~
+.#*
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Overleaf / latexindent
+__latexindent_temp.tex
+*.sta
