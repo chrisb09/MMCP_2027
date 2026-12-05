@@ -56,3 +56,6 @@ Thumbs.db
 # Overleaf / latexindent
 __latexindent_temp.tex
 *.sta
+
+# comment package
+*.cut
