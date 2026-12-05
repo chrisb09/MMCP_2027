@@ -86,6 +86,20 @@
 \newacronym{GAN}{GAN}{Generative Adversarial Network}
 
 \newcommand{\CC}{C\nolinebreak[4]\hspace{-.05em}\raisebox{.4ex}{\tiny\textbf{++}}}
+% Anonymous-aware references to the CMI ("common interface" in review).
+\makeatletter
+\if@ACM@anonymous
+  \newcommand{\cmi}{the common interface}
+  \newcommand{\Cmi}{This common interface}
+  \newcommand{\cmiNAME}{common interface}
+\else
+  \newcommand{\cmi}{the \ac{CMI}}
+  \newcommand{\Cmi}{This \ac{CMI}}
+  \newcommand{\cmiNAME}{CPP-ML-Interface}
+\fi
+% Shorthand: \ifreview{<anonymous wording>}{<camera-ready wording>}
+\newcommand{\ifreview}[2]{\if@ACM@anonymous#1\else#2\fi}
+\makeatother
 \usepackage{subcaption}
 
 \usepackage[utf8]{inputenc}
