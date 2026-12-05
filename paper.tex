@@ -318,7 +318,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
 
     %par: content now. aix, ss, phy technical bg + comparison/tradeoffs
     In this section we present and discuss the design and architecture of the three selected coupling libraries, summarized in \Cref{tab:libraries}, highlighting the resulting capabilities and constraints. Following this, we compare the specific trade-offs that result from their designs.
-    \begin{table*}[]
+    \begin{table*}[t]
         \centering
         \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
             \toprule
@@ -483,7 +483,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
         %Also, beim m-AIA rerun sind wohl sehr wahrscheinlich alle 16 Karten genutzt worden, dort  ist der unerwartet performance-abfall aber auch schon beim 96+96c4g case erreicht. Mehr congestion wäre eine Erklärung, aber ich habe eine neue hypothese, motiviert von den ursprünglichen problemen des aix pipelinings, dass ja beim TBL transformer in der thesis nicht gut funktioniert hat und für das ich den p2p async spaß hingerotzt habe. Denn der TBL transformer, anders als meine synthetischen modelle, erfordert deutlich mehr CPU Leistung/Beteiligung innerhalb des model forwards, und für die GPU inferenz habe ich nicht explizit die set_cpus funktion im controller smartsim script genutzt, das hatte ich mal anfänglich mit 24c1g configs getestet und hatte keinen Unterschied gemacht, aber womöglich hätte ich 96c4g TBL transformer damit testen sollen...das würde sofern meine Vermutung stimmt auf eine ungünstig Konfiguration von SmartSim hinweisen, also wie im CPU case ist die default smartsim konfiguration das mal wieder suboptimal. Aber das ist gerade alles nur conjecture.
 
 \section{Optimizations} \label{5_optimization}
-    \begin{figure*}[h]
+    \begin{figure*}[t]
         \centering
         \input{graphics/pipeline_small}
         \caption{Conceptual timeline of one AIx GPU coupling step for a workgroup of $N = 6$ ranks. (a) The controller waits for all inputs before inference. (b) Ideal pipelining per rank overlaps transfers with inference, so only the forward pass ($\tau_\mathrm{fwd}$, the longest stage) remains on the critical path after the first rank, reducing the step time from \qty{228}{\milli\second} to \qty{138}{\milli\second}.}
