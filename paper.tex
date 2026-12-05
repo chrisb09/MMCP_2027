@@ -344,6 +344,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
         \centering
         \input{graphics/libraries}
         \caption{Schematic coupling architectures of \ac{AIx} (GPU), SmartSim, and \ac{PhyDLL}, showing solver ranks, inference locations, communication paths, and synchronization scopes.}
+        \Description{Three side-by-side diagrams of the coupling architectures of AIx, SmartSim, and PhyDLL, depicting solver ranks, GPUs and inference locations, MPI and TCP/IP communication paths, and synchronization scopes.}
         \label{fig:libraries}
     \end{figure*}
     
@@ -430,6 +431,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
                 \centering
                 \includegraphics{graphics/baseline_tbl.pdf}
                 \caption{Mean \ac{ML} step time of the m-AIA and Transformer use case.}
+                \Description{Grouped bar chart of the mean ML step time for m-AIA with a Transformer across four hardware placements, comparing AIx, SmartSim, and PhyDLL with error bars.}
                 \label{fig:eval:tbl}
             \end{figure}
             The results for the m-AIA and Transformer use case are shown in \Cref{fig:eval:tbl}. \ac{AIx} achieves the lowest \ac{ML} step time in all configurations. In the single node configurations, SmartSim performs second best, followed by \ac{PhyDLL}. Once solver ranks are placed on a separate node, this order reverses, as SmartSim slows down noticeably while \ac{PhyDLL} remains unaffected. With 16 GPUs, SmartSim even becomes slower than with four GPUs. As a result, the gap between \ac{AIx} and the next best library grows from 13.9\% on a single GPU to 260.4\% on 16 GPUs.
@@ -440,6 +442,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
                  \centering
                 \includegraphics{graphics/baseline_h2.pdf}
                 \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case.}
+                \Description{Grouped bar chart of the mean ML step time for OpenFOAM with an MLP across four hardware placements, comparing AIx, SmartSim, and PhyDLL with error bars.}
                 \label{fig:eval:h2}
             \end{figure}
             \Cref{fig:eval:h2} shows the results for the OpenFOAM and MLP use case. \ac{AIx} remains the fastest library, now by a much larger margin, with the next best library taking at least 120\% more time and the gap widening substantially as the number of GPUs grows. SmartSim is only faster than \ac{PhyDLL} on a single GPU. Notably, it again barely benefits from more than four GPUs, while \ac{AIx} continues to scale well with the number of GPUs.
@@ -451,6 +454,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
                  \centering
                 \includegraphics{graphics/ciao.pdf}
                 \caption{Mean \ac{ML} step time of the CIAO and CNN use case.}
+                \Description{Grouped bar chart of the mean ML step time for CIAO with a CNN across three hardware placements, comparing AIx, SmartSim, and PhyDLL with error bars.}
                 \label{fig:eval:ciao}
             \end{figure}
             The results for the CIAO and CNN use case in \Cref{fig:eval:ciao} continue this trend, with \ac{AIx} again achieving the best performance. On a single GPU, \ac{PhyDLL} and SmartSim require 45.3\% and 64.5\% more time than \ac{AIx}, with both differences significant ($p < 0.001$), although SmartSim's step times vary strongly, which is reflected in its wide confidence interval. With four GPUs, this gap grows to 73.9\% and 98.5\%, respectively. In contrast to the other use cases, SmartSim becomes faster once solver ranks are placed on a separate node, reducing its gap to \ac{AIx} to 36.6\%.
@@ -487,6 +491,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
         \centering
         \input{graphics/pipeline_small}
         \caption{Conceptual timeline of one AIx GPU coupling step for a workgroup of $N = 6$ ranks. (a) The controller waits for all inputs before inference. (b) Ideal pipelining per rank overlaps transfers with inference, so only the forward pass ($\tau_\mathrm{fwd}$, the longest stage) remains on the critical path after the first rank, reducing the step time from \qty{228}{\milli\second} to \qty{138}{\milli\second}.}
+        \Description{Two stacked timeline diagrams comparing a collective AIx coupling step with a pipelined one for six ranks, showing input, host-to-device, forward, device-to-host, and output stages along a time axis.}
         \label{fig:pipelining}
     \end{figure*}
     Based on the limitations identified in the previous section, we now propose, implement, and evaluate one optimization for each library. All optimizations are evaluated with the OpenFOAM and MLP use case, as it exhibits the largest performance differences between the libraries. For the \ac{AIx} optimization we also include the m-AIA and Transformer use case to show its effect on compute-bound cases, and for the \ac{PhyDLL} optimization additionally CPU inference, for which we measure the original version as baseline. Generally, we use the same configurations and methodology as in \Cref{4_eval} and the corresponding results as the baseline. Where not already done, we intend to integrate our optimizations in the respective public code bases of the libraries in the near future. 
@@ -514,6 +519,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
              \centering
             \includegraphics{graphics/optimized_aix_h2.pdf}
             \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case with the original collective and the optimized pipelined communication in \ac{AIx}.}
+            \Description{Grouped bar chart comparing original collective and optimized pipelined communication in AIx across four hardware placements for the OpenFOAM MLP use case, with error bars.}
             \label{fig:opt:aix}
         \end{figure}
 
@@ -523,6 +529,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
              \centering
             \includegraphics{graphics/optimized_aix_tbl.pdf}
             \caption{Mean \ac{ML} step time of the m-AIA and Transformer use case with the original collective and the optimized pipelined communication in \ac{AIx}.}
+            \Description{Grouped bar chart comparing original collective and optimized pipelined communication in AIx across four hardware placements for the m-AIA Transformer use case, with error bars.}
             \label{fig:opt:aix:tbl}
         \end{figure}
 
@@ -551,6 +558,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
           \centering
           \includegraphics{graphics/optimized_smartsim_h2.pdf}
           \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case with the original and staggered uploads in SmartSim. Labels denote the number of chains $C$ of the best configuration.}
+          \Description{Grouped bar chart comparing original and staggered-upload SmartSim across four hardware placements for the OpenFOAM MLP use case, annotated with the number of chains of the best configuration and with error bars.}
           \label{fig:opt:smartsim}
         \end{figure}
 
@@ -579,6 +587,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
             \centering
           \includegraphics{graphics/optimized_phydll_cpu_h2.pdf}
             \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case with the original blocking and the optimized yielding waiting policy in \ac{PhyDLL}, with GPU inference and CPU inference.}
+            \Description{Grouped bar chart comparing original blocking and optimized yielding waiting policies in PhyDLL for the OpenFOAM MLP use case, across four GPU placements and one CPU placement, with error bars.}
             \label{fig:opt:phydll}
         \end{figure}
 
