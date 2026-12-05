@@ -442,7 +442,7 @@ Continuously improving \ac{ML} models have proliferated to almost all domains of
                 \caption{Mean \ac{ML} step time of the OpenFOAM and MLP use case.}
                 \label{fig:eval:h2}
             \end{figure}
-            \Cref{fig:eval:h2} shows the results for the OpenFOAM and MLP use case. \ac{AIx} remains the fastest library, now by a much larger margin, with the next best library taking between 120.6\% and 1531.8\% more time. SmartSim is only faster than \ac{PhyDLL} on a single GPU. Notably, it again barely benefits from more than four GPUs, while \ac{AIx} continues to scale well with the number of GPUs.
+            \Cref{fig:eval:h2} shows the results for the OpenFOAM and MLP use case. \ac{AIx} remains the fastest library, now by a much larger margin, with the next best library taking at least 120\% more time and the gap widening substantially as the number of GPUs grows. SmartSim is only faster than \ac{PhyDLL} on a single GPU. Notably, it again barely benefits from more than four GPUs, while \ac{AIx} continues to scale well with the number of GPUs.
             %\todo{Alle PhyDLL-GPU-Zahlen für OpenFOAM werden neu gemessen. Danach Fig.~\ref{fig:eval:h2}, die Prozentangaben (120.6\%--1531.8\%), die Reihenfolge SmartSim vs.\ PhyDLL und die PhyDLL-Stagnation in Sec 4.4 prüfen bzw.\ aktualisieren.}
             %both libraries barely
         
